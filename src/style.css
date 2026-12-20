@@ -20,3 +20,35 @@
 @media(max-width:600px){.quran-reader{padding:14px;margin:15px -5px}.ayah-text{font-size:23px;line-height:2}.reader-top h2{font-size:24px}.reader-bottom{font-size:10px}.reader-bottom button{padding:7px}}
 
 .resume-row{display:flex;justify-content:center;margin:14px 0}.resume-row button{border:1px solid #c7a96d;border-radius:9px;background:#e8dfc8;color:#173b31;padding:10px 16px;font:600 12px "IBM Plex Sans Arabic"}
+
+/* Refined Mushaf reading surface */
+.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:43px;height:43px;display:grid;place-items:center;border:2px double #d2b36f;border-radius:50%;background:radial-gradient(circle,#176047,#082c25);color:#f2d68c;font:700 22px Amiri;box-shadow:0 2px 10px #b99a6033}
+.quran-reader{background:#f4f7ed;border:1px solid #d6dfd1;box-shadow:0 10px 30px #183e2c12;border-radius:4px;padding:18px 20px}
+.reader-top{background:#dcebdd;margin:-18px -20px 12px;padding:12px 18px;border-bottom:2px solid #a8c6a8}
+.reader-top h2{font-size:26px;color:#164c39}
+.ayah{padding:10px 8px;border-bottom:2px solid #e0e4dc}
+.ayah-text{font:29px/2.15 Amiri,'Noto Naskh Arabic',serif;text-align:justify;word-spacing:2px;color:#171c18}
+.ayah-number{border:1px solid #8c9d8a;border-radius:50%;width:29px;height:29px;display:inline-grid;place-items:center;font:15px Amiri;color:#385744}
+.current-ayah{background:#eaf1df;border-right:4px solid #b99a60}
+.audio-panel{border:1px solid #d7dfd2;border-radius:12px;background:#edf3e9;padding:14px;margin:12px 0 18px;color:#234735}
+.audio-heading{font:700 17px Amiri;margin-bottom:8px}
+.audio-options,.audio-buttons{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 0}
+.audio-options label{font-size:12px;display:flex;align-items:center;gap:6px}
+.audio-options select{padding:8px;border:1px solid #cbd6c8;border-radius:8px;background:#fff;color:#183d2d;font:12px 'IBM Plex Sans Arabic'}
+.audio-buttons button{border:1px solid #c8d6c6;background:#fff;border-radius:8px;padding:8px 12px;color:#164b37;font:12px 'IBM Plex Sans Arabic'}
+.audio-buttons button:first-child{background:#15533f;color:#fff;border-color:#15533f}
+.audio-panel>small{display:block;color:#738574;font-size:11px;margin-top:6px}
+.explanation{text-align:right;border-top:1px solid #e3ddcf;margin-top:18px;padding-top:12px;line-height:2}
+.explanation h3{font:700 20px Amiri;color:#a1844e;margin:12px 0 2px}
+.explanation p,.explanation li{font:14px/2 'IBM Plex Sans Arabic';color:inherit}
+.explanation ul{padding-right:22px}
+.developer-card{background:linear-gradient(160deg,#fffdf7,#f0eadb);padding:28px}
+.developer-seal{width:90px;height:90px;border:3px double #c4a15d;border-radius:50%;margin:0 auto 12px;background:radial-gradient(circle,#1b684e,#082c25);color:#f4d78f;display:grid;place-items:center;font:40px Amiri;box-shadow:0 8px 20px #173b3125}
+.developer-card h2{color:#a88b55}
+.developer-card a{display:inline-block;color:#176047;font-weight:700;text-decoration:none;border-bottom:1px solid #c7a96d;padding:7px}
+.dark .audio-panel{background:#12382e;color:#eee9dc;border-color:#315746}
+.dark .audio-options select,.dark .audio-buttons button{background:#0d3027;color:#eee9dc;border-color:#315746}
+.dark .ayah-text{color:#f2eee3}
+.dark .current-ayah{background:#173d31}
+.dark .developer-card{background:#0d3027}
+@media(max-width:600px){.ayah-text{font-size:25px;line-height:2.05}.reader-top{margin:-14px -14px 10px;padding:12px}.audio-options{align-items:flex-start;flex-direction:column}}
