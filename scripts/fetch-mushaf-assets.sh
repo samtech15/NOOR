@@ -8,10 +8,9 @@ rm -rf "$WORK_DIR"
 git clone --depth 1 --filter=blob:none --sparse "$SOURCE_REPO" "$WORK_DIR"
 git -C "$WORK_DIR" sparse-checkout set \
   mushafs/hafs/kfqc/svg \
-  mushafs/hafs/kfqc/json/surah.json \
+  mushafs/hafs/kfqc/json \
   mushafs/warsh/kfqc/svg \
-  mushafs/warsh/kfqc/json/surah.json \
-  LICENSE NOTICE.md
+  mushafs/warsh/kfqc/json
 
 mkdir -p public/mushaf/hafs public/mushaf/warsh public/mushaf/licenses
 cp -R "$WORK_DIR/mushafs/hafs/kfqc/svg" public/mushaf/hafs/
