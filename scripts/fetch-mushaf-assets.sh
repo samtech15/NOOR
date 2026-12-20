@@ -10,7 +10,8 @@ git -C "$WORK_DIR" sparse-checkout set \
   mushafs/hafs/kfqc/svg \
   mushafs/hafs/kfqc/json \
   mushafs/warsh/kfqc/svg \
-  mushafs/warsh/kfqc/json
+  mushafs/warsh/kfqc/json \
+  LICENSE NOTICE.md
 
 mkdir -p public/mushaf/hafs public/mushaf/warsh public/mushaf/licenses
 cp -R "$WORK_DIR/mushafs/hafs/kfqc/svg" public/mushaf/hafs/
