@@ -29,7 +29,9 @@ jobs:
         run: npm run build
       - name: Generate Android project
         run: npx cap add android
-      - name: Generate NOOR launcher icons\n        run: node scripts/prepare-android-icons.mjs\n      - name: Sync web assets
+      - name: Generate NOOR launcher icons
+        run: node scripts/prepare-android-icons.mjs
+      - name: Sync web assets
         run: npx cap sync android
       - name: Build debug APK
         working-directory: android
