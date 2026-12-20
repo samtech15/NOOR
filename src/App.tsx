@@ -14,8 +14,10 @@ function QuranReader({surah,onBack}:{surah:Surah,onBack:()=>void}){
  const [loadError,setLoadError]=useState("");
  const [last,setLast]=useState<number>(()=>{try{const v=JSON.parse(localStorage.getItem("noor-last-ayah")||"null");return v?.surah===surah.number?v.ayah:1}catch{return 1}});
  const [marks,setMarks]=useState<string[]>(()=>readStoredArray<string>("noor-quran-bookmarks"));
- const [edition,setEdition]=useState("quran-uthmani");\n const [retry,setRetry]=useState(0);
- useEffect(()=>{let live=true;setLoading(true);setLoadError("");fetch(`https://api.alquran.cloud/v1/surah/${surah.number}/${edition}`).then(r=>{if(!r.ok)throw Error("network");return r.json()}).then(d=>{if(!Array.isArray(d?.data?.ayahs)||d.data.ayahs.length!==surah.numberOfAyahs)throw Error("invalid");if(live)setAyahs(d.data.ayahs)}).catch(()=>{if(live)setLoadError("تعذر تحميل نص السورة. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.")}).finally(()=>{if(live)setLoading(false)});return()=>{live=false}},[surah.number,surah.numberOfAyahs,edition,retry]);\n useEffect(()=>{if(ayahs.length)document.getElementById(`ayah-${last}`)?.scrollIntoView({block:"center"});},[ayahs]);
+ const [edition,setEdition]=useState("quran-uthmani");
+ const [retry,setRetry]=useState(0);
+ useEffect(()=>{let live=true;setLoading(true);setLoadError("");fetch(`https://api.alquran.cloud/v1/surah/${surah.number}/${edition}`).then(r=>{if(!r.ok)throw Error("network");return r.json()}).then(d=>{if(!Array.isArray(d?.data?.ayahs)||d.data.ayahs.length!==surah.numberOfAyahs)throw Error("invalid");if(live)setAyahs(d.data.ayahs)}).catch(()=>{if(live)setLoadError("تعذر تحميل نص السورة. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.")}).finally(()=>{if(live)setLoading(false)});return()=>{live=false}},[surah.number,surah.numberOfAyahs,edition,retry]);
+ useEffect(()=>{if(ayahs.length)document.getElementById(`ayah-${last}`)?.scrollIntoView({block:"center"});},[ayahs]);
  function remember(n:number){setLast(n);saveStored("noor-last-ayah",{surah:surah.number,ayah:n,name:surah.name,edition});}
  function toggleMark(n:number){const key=`${surah.number}:${n}`;setMarks(old=>{const next=old.includes(key)?old.filter(x=>x!==key):[...old,key];saveStored("noor-quran-bookmarks",next);return next})}
  return <section className="quran-reader">
