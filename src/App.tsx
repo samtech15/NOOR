@@ -19,7 +19,7 @@ function QuranReader({surah,onBack}:{surah:Surah,onBack:()=>void}){
  const [error,setError]=useState("");
  const [selectedAyah,setSelectedAyah]=useState<SelectedAyah|null>(null);
  const [pageInput,setPageInput]=useState("1");
- const [saved,setSaved]=useState<number[]>(()=>readStoredArray<number>("noor-mushaf-pages"));
+ const [saved,setSaved]=useState<string[]>(()=>readStoredArray<string>("noor-mushaf-pages"));
  const [reciter,setReciter]=useState("ar.alafasy");
  const [speed,setSpeed]=useState(1);
  const [playing,setPlaying]=useState(false);
@@ -34,7 +34,7 @@ function QuranReader({surah,onBack}:{surah:Surah,onBack:()=>void}){
  useEffect(()=>{if(!playing||riwaya!=="hafs")return;const a=audioRef.current;if(!a)return;a.playbackRate=speed;a.play().catch(()=>setAudioError("تعذر تشغيل التلاوة؛ تحقق من الاتصال ثم اضغط تشغيل."))},[playing,audioGlobal,reciter,speed,riwaya]);
  function go(n:number){const p=Math.max(1,Math.min(totalPages,Math.floor(n)));setPage(p);setPageInput(String(p));setSelectedAyah(null);document.querySelector(".mushaf-page")?.scrollIntoView({behavior:"smooth",block:"start"})}
  function handlePageClick(e:MouseEvent<HTMLDivElement>){const target=e.target as Element;const path=target.closest("path.ayahPolygon");if(!path)return;const surahNo=Number(path.getAttribute("surah"));const ayahNo=Number(path.getAttribute("ayah"));const global=Number((path.getAttribute("id")||"verse-1").replace("verse-",""));if(surahNo&&ayahNo){setSelectedAyah({surah:surahNo,ayah:ayahNo,global});saveStored("noor-mushaf-last",{riwaya,page,surah:surahNo,ayah:ayahNo});if(riwaya==="hafs"){setAudioGlobal(global);setPlaying(false)}}}
- function toggleSave(){setSaved(v=>v.includes(page)?v.filter(x=>x!==page):[...v,page])}
+ function toggleSave(){const key=`${riwaya}:${page}`;setSaved(v=>v.includes(key)?v.filter(x=>x!==key):[...v,key])}
  const currentSurah=[...index].reverse().find(x=>x.pageNumber<=page);
  return <section className="mushaf-reader">
   <div className="mushaf-toolbar"><button onClick={onBack}>← الفهرس</button><div className="mushaf-heading"><strong>مصحف المدينة المنورة</strong><small>604 صفحة · 15 سطرًا · مجمع الملك فهد</small></div></div>
@@ -42,10 +42,10 @@ function QuranReader({surah,onBack}:{surah:Surah,onBack:()=>void}){
    <label>الرواية<select value={riwaya} onChange={e=>{const v=e.target.value as "hafs"|"warsh";setRiwaya(v);setPage(1);setPageInput("1");setPlaying(false);audioRef.current?.pause()}}><option value="hafs">حفص عن عاصم</option><option value="warsh">ورش عن نافع</option></select></label>
    <label>الصفحة<input type="number" min="1" max="604" value={pageInput} onChange={e=>setPageInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")go(Number(pageInput))}}/></label>
    <button onClick={()=>go(Number(pageInput))}>اذهب</button>
-   <button className={saved.includes(page)?"saved-page":""} onClick={toggleSave}>{saved.includes(page)?"★ محفوظة":"☆ حفظ الصفحة"}</button>
+   <button className={saved.includes(page)?"saved-page":""} onClick={toggleSave}>{saved.includes(`${riwaya}:${page}`)?"★ محفوظة":"☆ حفظ الصفحة"}</button>
   </div>
   <div className="mushaf-pagebar"><button disabled={page===1} onClick={()=>go(page-1)}>السابق</button><span>صفحة {page} من 604</span><button disabled={page===604} onClick={()=>go(page+1)}>التالي</button></div>
-  <div className="mushaf-meta"><span>السورة: {currentSurah?.nameArabic||"—"}</span><span>الجزء: {currentSurah?.juzNumber||"—"}</span><label>انتقال إلى سورة<select value={currentSurah?.number||1} onChange={e=>{const x=index.find(v=>v.number===Number(e.target.value));if(x)go(x.pageNumber)}}>{index.map(x=><option key={x.number} value={x.number}>{x.number}. {x.nameArabic}</option>)}</select></label></div>
+  <div className="mushaf-meta"><span>السورة: {currentSurah?.nameArabic||"—"}</span><span>الرواية: {riwaya==="hafs"?"حفص":"ورش"}</span><label>انتقال إلى سورة<select value={currentSurah?.number||1} onChange={e=>{const x=index.find(v=>v.number===Number(e.target.value));if(x)go(x.pageNumber)}}>{index.map(x=><option key={x.number} value={x.number}>{x.number}. {x.nameArabic}</option>)}</select></label></div>
   {loading&&<div className="mushaf-loading">جارٍ تجهيز صفحة المصحف…</div>}
   {error&&<div className="error"><p>{error}</p><button onClick={()=>go(page)}>إعادة المحاولة</button></div>}
   {!loading&&!error&&svg&&<div className="mushaf-page" onClick={handlePageClick} dangerouslySetInnerHTML={{__html:svg}}/>}
