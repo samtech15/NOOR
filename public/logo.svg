@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><radialGradient id="bg"><stop stop-color="#176348"/><stop offset="1" stop-color="#062c24"/></radialGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0ad"/><stop offset=".42" stop-color="#e6bf62"/><stop offset="1" stop-color="#9b6c24"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M16 0 32 16 16 32 0 16Z" fill="none" stroke="#d9b75e" stroke-opacity=".12" stroke-width="1.5"/></pattern></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/><rect width="512" height="512" rx="112" fill="url(#grid)"/>
+<path d="M64 420V176Q64 90 150 58Q256 20 362 58Q448 90 448 176V420" fill="none" stroke="url(#gold)" stroke-width="13"/>
+<path d="M88 408V179Q88 112 160 84Q256 48 352 84Q424 112 424 179V408" fill="none" stroke="#f2d78b" stroke-opacity=".55" stroke-width="3"/>
+<path d="M256 66c-33 36-35 78-8 106-40-12-62-55-43-93 13-26 34-39 51-43-8 12-9 20 0 30Z" fill="url(#gold)"/>
+<path d="M168 397q88-74 176 0l-88 45Z" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round"/>
+<path d="M256 438v-37" stroke="url(#gold)" stroke-width="5"/>
+<text x="256" y="306" text-anchor="middle" direction="rtl" font-family="Amiri, Noto Naskh Arabic, serif" font-size="166" font-weight="700" fill="url(#gold)" stroke="#8d5f20" stroke-width="2" paint-order="stroke">نور</text>
+<path d="M140 350h232" stroke="#e4c477" stroke-opacity=".55" stroke-width="2"/><circle cx="116" cy="256" r="5" fill="#f4d98d"/><circle cx="396" cy="256" r="5" fill="#f4d98d"/>
+</svg>
