@@ -86,3 +86,6 @@
 .dark .mushaf-pagebar,.dark .mushaf-audio{background:#183d30;color:#e8eadf;border-color:#315344}
 .dark .selected-ayah{background:#1b4334;color:#e8eadf}
 @media(max-width:560px){.mushaf-reader{padding:10px}.mushaf-toolbar{margin:-10px -10px 10px;padding:10px}.mushaf-controls{justify-content:flex-start}.mushaf-page{padding:3px}.mushaf-page svg{height:142vw}}
+
+.brand-logo{width:48px;height:48px;object-fit:contain;display:block;filter:drop-shadow(0 3px 5px #082c2533)}
+.brand{gap:9px}
