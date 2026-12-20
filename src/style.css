@@ -52,3 +52,37 @@
 .dark .current-ayah{background:#173d31}
 .dark .developer-card{background:#0d3027}
 @media(max-width:600px){.ayah-text{font-size:25px;line-height:2.05}.reader-top{margin:-14px -14px 10px;padding:12px}.audio-options{align-items:flex-start;flex-direction:column}}
+
+/* 604-page Madinah Mushaf reader */
+.mushaf-reader{background:#f5f7ef;color:#1d2c22;border:1px solid #d9e2d4;border-radius:16px;padding:14px;box-shadow:0 12px 34px #153d2a12}
+.mushaf-toolbar{display:flex;align-items:center;gap:12px;background:#dcebdd;margin:-14px -14px 12px;padding:12px 14px;border-radius:16px 16px 0 0;border-bottom:1px solid #b7cdb8}
+.mushaf-toolbar>button,.mushaf-pagebar button,.mushaf-controls button{border:1px solid #b8c9b5;background:#fff;color:#164b37;border-radius:9px;padding:8px 12px;font:600 12px 'IBM Plex Sans Arabic'}
+.mushaf-heading{display:grid;gap:2px}.mushaf-heading strong{font:700 19px Amiri;color:#174b37}.mushaf-heading small,.mushaf-credit{font-size:10px;color:#708172}
+.mushaf-controls,.mushaf-pagebar,.mushaf-meta,.mushaf-audio-controls{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0}
+.mushaf-controls label,.mushaf-meta label,.mushaf-audio-controls label{display:flex;gap:6px;align-items:center;font-size:11px;color:#496251}
+.mushaf-controls select,.mushaf-controls input,.mushaf-meta select,.mushaf-audio-controls select{max-width:160px;border:1px solid #c9d6c5;border-radius:8px;background:#fff;color:#1c4936;padding:7px;font:12px 'IBM Plex Sans Arabic'}
+.mushaf-controls input{width:68px}
+.mushaf-pagebar{background:#e9efe5;border-radius:10px;padding:7px 10px;color:#31533e;font-size:12px}
+.mushaf-pagebar button:disabled{opacity:.35}
+.mushaf-meta{font-size:11px;color:#617363;border-bottom:1px solid #dce4d8;padding-bottom:8px}
+.mushaf-page{max-width:560px;margin:12px auto;background:#fffdf4;border:1px solid #d8cda9;padding:8px;box-shadow:0 6px 22px #4a3d2418;overflow:hidden}
+.mushaf-page svg{display:block;width:100%;height:min(142vw,900px);max-height:900px;preserveAspectRatio:none}
+.mushaf-page svg path.ayahPolygon{fill:transparent;fill-opacity:0;stroke:transparent;cursor:pointer;pointer-events:all;transition:fill .15s}
+.mushaf-page svg path.ayahPolygon:hover,.mushaf-page svg path.ayahPolygon:focus{fill:#d5b45d;fill-opacity:.25}
+.mushaf-loading{padding:55px 10px;text-align:center;color:#667968;font:16px Amiri}
+.selected-ayah{background:#e8f0e4;border-right:4px solid #b79b5a;border-radius:8px;padding:10px;margin:10px 0;display:grid;gap:4px;color:#214b37;font-size:12px}
+.selected-ayah small{color:#6b7b6d}
+.mushaf-audio{background:#eaf1e7;border:1px solid #d2dfd0;border-radius:12px;padding:12px;margin-top:12px;display:grid;gap:8px;color:#244b37;font-size:12px}
+.mushaf-audio-controls{justify-content:flex-start}
+.mushaf-audio-controls button{background:#15533f;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 12px 'IBM Plex Sans Arabic'}
+.mushaf-audio>small{color:#687d6c;font-size:10px}
+.mushaf-credit{line-height:1.8;text-align:center;margin-top:12px}
+.saved-page{background:#f8edce!important;border-color:#c7a65d!important}
+.dark .mushaf-reader{background:#122d25;color:#eee9dc;border-color:#315344}
+.dark .mushaf-toolbar{background:#1c4435;border-color:#315344}
+.dark .mushaf-heading strong{color:#e4d3a5}
+.dark .mushaf-controls select,.dark .mushaf-controls input,.dark .mushaf-meta select,.dark .mushaf-audio-controls select{background:#17392e;color:#f1eddf;border-color:#45614e}
+.dark .mushaf-page{background:#f7f3e7}
+.dark .mushaf-pagebar,.dark .mushaf-audio{background:#183d30;color:#e8eadf;border-color:#315344}
+.dark .selected-ayah{background:#1b4334;color:#e8eadf}
+@media(max-width:560px){.mushaf-reader{padding:10px}.mushaf-toolbar{margin:-10px -10px 10px;padding:10px}.mushaf-controls{justify-content:flex-start}.mushaf-page{padding:3px}.mushaf-page svg{height:142vw}}
