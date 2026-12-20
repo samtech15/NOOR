@@ -4,7 +4,6 @@ const config: CapacitorConfig = {
   appId: 'com.samtech.noor',
   appName: 'NOOR - نور',
   webDir: 'dist',
-  bundledWebRuntime: false,
   server: {
     androidScheme: 'https'
   }
