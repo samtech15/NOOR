@@ -21,8 +21,8 @@ cp "$WORK_DIR/mushafs/warsh/kfqc/json/surah.json" public/mushaf/warsh/surah.json
 cp "$WORK_DIR/LICENSE" public/mushaf/licenses/LICENSE
 cp "$WORK_DIR/NOTICE.md" public/mushaf/licenses/NOTICE.md
 
-HAFS_COUNT=$(find public/mushaf/hafs/svg -maxdepth 1 -regextype posix-extended -regex '.*/[0-9]{3}\\.svg' | wc -l)
-WARSH_COUNT=$(find public/mushaf/warsh/svg -maxdepth 1 -regextype posix-extended -regex '.*/[0-9]{3}\\.svg' | wc -l)
+HAFS_COUNT=$(find public/mushaf/hafs/svg -maxdepth 1 -regextype posix-extended -regex '.*/[0-9]{3}\.svg' | wc -l)
+WARSH_COUNT=$(find public/mushaf/warsh/svg -maxdepth 1 -regextype posix-extended -regex '.*/[0-9]{3}\.svg' | wc -l)
 if [ "$HAFS_COUNT" -ne 604 ] || [ "$WARSH_COUNT" -ne 604 ]; then
   echo "Expected 604 pages for Hafs and Warsh; got Hafs=$HAFS_COUNT Warsh=$WARSH_COUNT"
   exit 1
