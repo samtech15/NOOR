@@ -41,12 +41,25 @@ jobs:
         run: node scripts/configure-android-prayer.mjs
       - name: Sync web assets
         run: npx cap sync android
+      - name: Configure Maven Central mirror
+        working-directory: android
+        run: |
+          cat > gradle-ci.init.gradle <<'EOF'
+          def mirrorUrl = 'https://maven-central.storage-download.googleapis.com/maven2'
+          settingsEvaluated { settings ->
+            settings.pluginManagement.repositories.maven { url = uri(mirrorUrl) }
+          }
+          allprojects {
+            buildscript.repositories.maven { url = uri(mirrorUrl) }
+            repositories.maven { url = uri(mirrorUrl) }
+          }
+          EOF
       - name: Build debug APK with dependency retry
         working-directory: android
         run: |
           chmod +x gradlew
           for attempt in 1 2 3 4 5; do
-            if ./gradlew assembleDebug --no-daemon; then
+            if ./gradlew assembleDebug --no-daemon --init-script gradle-ci.init.gradle; then
               exit 0
             fi
             echo "Gradle build attempt $attempt failed; waiting before retry."
