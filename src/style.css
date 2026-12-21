@@ -145,3 +145,20 @@ main{max-width:1180px;padding-top:28px}
 .dark .mushaf-view-tools button,.dark .mushaf-view-tools select,.dark .tasbih-choice select{background:#0d3027;color:#eee9dc;border-color:#355746}
 .dark .tasbih-phrase{color:#d7bd82}
 @media(max-width:600px){.mushaf-view-tools{gap:5px}.mushaf-view-tools button{padding:6px 8px}.tasbih-phrase{font-size:25px}}
+
+/* Prayer-time dashboard and notification settings */
+.next-prayer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;border-radius:10px;background:#e8efdf;color:#174a38}
+.next-prayer strong{font-size:20px;font-variant-numeric:tabular-nums}
+.prayer-source{display:block;margin-top:10px;color:#8a8e80;font-size:10px}
+.settings-panel{text-align:right}
+.settings-panel h2{margin:24px 0 10px;color:#18513d;font-size:23px}
+.settings-panel>p{line-height:1.9}
+.settings-field{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;padding:10px;border:1px solid #e3dccd;border-radius:9px;font-size:12px}
+.settings-field select{max-width:65%;padding:9px;border:1px solid #d7cdb8;border-radius:7px;background:#fffdf7;color:#173b31;font:12px 'IBM Plex Sans Arabic'}
+.alert-toggle{display:inline-flex;align-items:center;gap:7px;margin:5px;padding:9px 12px;border:1px solid #e3dccd;border-radius:8px;font-size:12px}
+.alert-toggle input{accent-color:#15533f;width:17px;height:17px}
+.dark .next-prayer{background:#173d31;color:#e6ddc8}
+.dark .settings-panel h2{color:#d7bd82}
+.dark .settings-field,.dark .alert-toggle{border-color:#355746}
+.dark .settings-field select{background:#0d3027;color:#eee9dc;border-color:#355746}
+@media(max-width:600px){.next-prayer strong{font-size:17px}.settings-field{align-items:flex-start;flex-direction:column}.settings-field select{max-width:100%;width:100%}}
