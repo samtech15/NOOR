@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: noor-android-release
+  cancel-in-progress: false
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -35,9 +39,18 @@ jobs:
         run: node scripts/prepare-android-icons.mjs
       - name: Sync web assets
         run: npx cap sync android
-      - name: Build debug APK
+      - name: Build debug APK with dependency retry
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        run: |
+          chmod +x gradlew
+          for attempt in 1 2 3 4 5; do
+            if ./gradlew assembleDebug --no-daemon; then
+              exit 0
+            fi
+            echo "Gradle build attempt $attempt failed; waiting before retry."
+            sleep $((attempt * 30))
+          done
+          exit 1
       - name: Publish APK to GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
