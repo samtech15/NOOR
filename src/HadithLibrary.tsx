@@ -51,7 +51,7 @@ export default function HadithLibrary({ mode, onCopy, onShare }: {
     if (mode === "adhkar") {
       const terms = ["دعاء", "أذكار", "ذكر", "الدعاء", "الاستغفار"];
       const matches = categories.filter(c => terms.some(t => c.title.includes(t)));
-      return matches.length ? matches : categories;
+      return matches;
     }
     return categories;
   }, [categories, mode]);
@@ -116,6 +116,7 @@ export default function HadithLibrary({ mode, onCopy, onShare }: {
     </div>
     {error && <p className="error">{error}</p>}
     {loading && <p className="library-loading">جارٍ تحميل المحتوى العلمي…</p>}
+    {!loading && mode === "adhkar" && !visibleCategories.length && <p className="library-note">لا يعرض المصدر حاليًا تصنيفًا مستقلًا للأدعية في هذا الفهرس. افتح قسم الأذكار في المراجع الخارجية أدناه بدل عرض أحاديث عامة على أنها أدعية.</p>}
     {!loading && !detail && <div className="library-list">
       {filteredItems.map(item => <button className="library-item" key={item.id} onClick={() => void openHadith(item.id)}>
         <span>{item.title}</span><ChevronLeft size={17}/>
