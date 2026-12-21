@@ -162,3 +162,11 @@ main{max-width:1180px;padding-top:28px}
 .dark .settings-field,.dark .alert-toggle{border-color:#355746}
 .dark .settings-field select{background:#0d3027;color:#eee9dc;border-color:#355746}
 @media(max-width:600px){.next-prayer strong{font-size:17px}.settings-field{align-items:flex-start;flex-direction:column}.settings-field select{max-width:100%;width:100%}}
+
+/* Isolated full-page Mushaf viewport: scrolling never moves the app shell. */
+.mushaf-viewport{width:100%;height:min(78vh,900px);min-height:420px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-gutter:stable;background:#e9e5d8;border:1px solid #d8cda9;border-radius:8px;padding:10px;}
+.mushaf-page{width:100%;max-width:560px;margin:0 auto;background:#fffdf4;border:1px solid #d8cda9;padding:0;box-shadow:0 6px 22px #4a3d2418;overflow:visible;}
+.mushaf-page svg{display:block;width:100%;height:auto;max-height:none;preserveAspectRatio:xMidYMid meet;}
+.prayer-location-button,.prayer-location-required button{border:1px solid #c8d5c4;background:#fffdf7;color:#15533f;border-radius:8px;padding:7px 10px;font:12px "IBM Plex Sans Arabic";}
+.prayer-location-required{display:grid;gap:10px;justify-items:center;padding:12px;text-align:center;}
+.prayer-location-required p{line-height:1.9;}
