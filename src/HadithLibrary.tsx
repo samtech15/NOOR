@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { Bookmark, BookOpen, ChevronLeft, ChevronRight, ExternalLink, Search, Share2, Copy } from "lucide-react";
 
 type Category = { id: string; title: string; hadeeths_count?: string; parent_id?: string | null };
@@ -28,6 +29,8 @@ export default function HadithLibrary({ mode, onCopy, onShare }: {
   const [loading, setLoading] = useState(true);
   const [detailLoading, setDetailLoading] = useState(false);
   const [error, setError] = useState("");
+  const [wheelAngle, setWheelAngle] = useState(0);
+  const [wheelBusy, setWheelBusy] = useState(false);
   const [saved, setSaved] = useState<string[]>(() => {
     try { const value = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); return Array.isArray(value) ? value : []; }
     catch { return []; }
@@ -87,6 +90,21 @@ export default function HadithLibrary({ mode, onCopy, onShare }: {
     return q ? items.filter(x => x.title.toLocaleLowerCase("ar").includes(q)) : items;
   }, [items, query]);
 
+  function spinLibraryWheel() {
+    if (wheelBusy || !filteredItems.length) return;
+    setWheelBusy(true);
+    const chosen = filteredItems[Math.floor(Math.random() * filteredItems.length)];
+    setWheelAngle(v => v + 1800 + Math.random() * 720);
+    window.setTimeout(() => { setWheelBusy(false); void openHadith(chosen.id); }, 4200);
+  }
+  function readAloud(text: string) {
+    if (!("speechSynthesis" in window)) { setError("القراءة الصوتية غير مدعومة على هذا الجهاز."); return; }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "ar-SA"; utterance.rate = 0.85;
+    window.speechSynthesis.speak(utterance);
+  }
+
   async function openHadith(id: string) {
     setDetailLoading(true); setError("");
     try {
@@ -114,6 +132,11 @@ export default function HadithLibrary({ mode, onCopy, onShare }: {
       </label>
       <label className="library-search"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="ابحث في أحاديث هذا الباب…"/></label>
     </div>
+    <div className="library-wheel-panel">
+      <div className="library-wheel-heading"><b>{mode === "adhkar" ? "عجلة الذكر" : "عجلة الحديث"}</b><span>دع الاختيار العشوائي يفتح لك بابًا جديدًا</span></div>
+      <div className="library-wheel-stage"><i className="library-wheel-pointer"/><motion.div className="library-wheel" animate={{ rotate: wheelAngle }} transition={{ duration: 4.2, ease: [0.12, 0.72, 0.12, 1] }}><div className="library-wheel-center">نور<small>NOOR</small></div></motion.div></div>
+      <button className="library-wheel-spin" disabled={wheelBusy || !filteredItems.length} onClick={spinLibraryWheel}>{wheelBusy ? "جارٍ تدوير العجلة…" : "✦ أدر العجلة واختر"}</button>
+    </div>
     {error && <p className="error">{error}</p>}
     {loading && <p className="library-loading">جارٍ تحميل المحتوى العلمي…</p>}
     {!loading && mode === "adhkar" && !visibleCategories.length && <p className="library-note">لا يعرض المصدر حاليًا تصنيفًا مستقلًا للأدعية في هذا الفهرس. افتح قسم الأذكار في المراجع الخارجية أدناه بدل عرض أحاديث عامة على أنها أدعية.</p>}
@@ -125,7 +148,7 @@ export default function HadithLibrary({ mode, onCopy, onShare }: {
     </div>}
     {detailLoading && <p className="library-loading">جارٍ تحميل الحديث وشرحه وتخريجه…</p>}
     {detail && <article className="library-detail">
-      <button className="library-back" onClick={() => setDetail(null)}>→ العودة إلى القائمة</button>
+      <button className="library-back" onClick={() => { window.speechSynthesis?.cancel(); setDetail(null); }}>→ العودة إلى القائمة</button>
       <span className="eyebrow">حديث رقم {detail.id}</span>
       <h2>{detail.title}</h2>
       <p className="library-arabic">{detail.hadeeth}</p>
@@ -134,7 +157,7 @@ export default function HadithLibrary({ mode, onCopy, onShare }: {
       {!!detail.hints?.length && <section><h3>الفوائد والهدايات</h3><ol>{detail.hints.map((hint, i) => <li key={i}>{hint}</li>)}</ol></section>}
       {!!detail.words_meanings?.length && <section><h3>معاني المفردات</h3><dl>{detail.words_meanings.map((w, i) => <div key={i}><dt>{w.word}</dt><dd>{w.meaning}</dd></div>)}</dl></section>}
       {detail.reference && <section><h3>التخريج والمراجع</h3><p className="library-reference">{detail.reference}</p></section>}
-      <div className="library-actions">
+      <div className="library-actions"><button onClick={() => readAloud(detail.hadeeth)}>▶ استمع إلى الحديث</button>
         <button onClick={() => onCopy(detail.hadeeth)}><Copy size={16}/> نسخ المتن</button>
         <button onClick={() => onShare(`${detail.hadeeth}\nالدرجة: ${detail.grade}\nالمصدر: HadeethEnc`)}><Share2 size={16}/> مشاركة</button>
         <button onClick={() => setSaved(v => v.includes(detail.id) ? v.filter(x => x !== detail.id) : [...v, detail.id])}><Bookmark size={16}/>{saved.includes(detail.id) ? "إزالة من المحفوظات" : "حفظ الحديث"}</button>
