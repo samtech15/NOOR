@@ -164,7 +164,7 @@ export default function HadithLibrary({ mode, onCopy, onShare }: {
       {!!detail.hints?.length && <section><h3>الفوائد والهدايات</h3><ol>{detail.hints.map((hint, i) => <li key={i}>{hint}</li>)}</ol></section>}
       {!!detail.words_meanings?.length && <section><h3>معاني المفردات</h3><dl>{detail.words_meanings.map((w, i) => <div key={i}><dt>{w.word}</dt><dd>{w.meaning}</dd></div>)}</dl></section>}
       {detail.reference && <section><h3>التخريج والمراجع</h3><p className="library-reference">{detail.reference}</p></section>}
-      <div className="library-actions"><button onClick={() => readAloud(detail.hadeeth)}>▶ استمع إلى الحديث</button>
+      <div className="library-actions"><button onClick={() => readAloud(detail.hadeeth)}>▶ {mode === "adhkar" ? "استمع إلى الذكر" : "استمع إلى الحديث"}</button>
         <button onClick={() => onCopy(detail.hadeeth)}><Copy size={16}/> نسخ المتن</button>
         <button onClick={() => onShare(`${detail.hadeeth}\nالدرجة: ${detail.grade}\nالمصدر: HadeethEnc`)}><Share2 size={16}/> مشاركة</button>
         <button onClick={() => setSaved(v => v.includes(detail.id) ? v.filter(x => x !== detail.id) : [...v, detail.id])}><Bookmark size={16}/>{saved.includes(detail.id) ? "إزالة من المحفوظات" : "حفظ الحديث"}</button>
