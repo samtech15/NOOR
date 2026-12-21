@@ -25,7 +25,8 @@ export function calculatePrayerSchedule(latitude:number,longitude:number,date:Da
   const params=CalculationMethod[method]();
   params.madhab=madhab==="Hanafi"?Madhab.Hanafi:Madhab.Shafi;
   const times=new PrayerTimes(coords,date,params);
-  if(!times.isValid)return null;
+  const values=[times.fajr,times.sunrise,times.dhuhr,times.asr,times.maghrib,times.isha];
+  if(values.some(value=>!(value instanceof Date)||!Number.isFinite(value.getTime())))return null;
   return {Fajr:times.fajr,Sunrise:times.sunrise,Dhuhr:times.dhuhr,Asr:times.asr,Maghrib:times.maghrib,Isha:times.isha};
 }
 export function formatPrayerTime(date:Date):string {
