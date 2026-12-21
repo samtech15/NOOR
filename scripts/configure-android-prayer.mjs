@@ -7,8 +7,5 @@ for (const permission of ["android.permission.ACCESS_COARSE_LOCATION","android.p
     xml=xml.replace(/<manifest([^>]*)>/,match=>match+`\n    <uses-permission android:name="${permission}" />`);
   }
 }
-if(false){
-  xml=xml.replace(/<manifest([^>]*)>/,match=>match+'\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />');
-  fs.writeFileSync(path,xml);
-}
+fs.writeFileSync(path,xml);
 console.log("Configured location and exact-alarm permissions for prayer times.");
