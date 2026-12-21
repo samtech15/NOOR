@@ -279,3 +279,52 @@ main{max-width:1180px;padding-top:28px}
  .mushaf-continuous-reader .mushaf-controls{overflow-x:auto;justify-content:flex-start}
  .mushaf-continuous-reader .mushaf-controls>*{flex:0 0 auto}
 }
+
+
+/* Fix true page geometry and make each printed page visibly distinct. */
+.mushaf-continuous-reader .mushaf-continuous-page{
+  height:auto!important;
+  min-height:0!important;
+  flex:none;
+  isolation:isolate;
+  overflow:visible;
+  margin:0 auto 18px!important;
+  border:1px solid #c9bd9c;
+  background:#fffdf5;
+  box-shadow:0 4px 16px #263b251c;
+}
+.mushaf-continuous-reader .mushaf-page-art,
+.mushaf-continuous-reader .mushaf-page-art svg{
+  display:block;
+  width:100%;
+  height:auto!important;
+  max-height:none!important;
+}
+.mushaf-continuous-reader .mushaf-page-art svg{overflow:visible}
+.mushaf-continuous-reader .mushaf-page-number{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:24px;
+  margin:5px auto 7px;
+  border:1px solid #c7b98f;
+  border-radius:12px;
+  background:#f5efd9;
+  color:#31533e;
+  font:600 11px 'IBM Plex Sans Arabic';
+  line-height:1;
+  direction:ltr;
+}
+.mushaf-continuous-reader .mushaf-page-placeholder{aspect-ratio:.707}
+@media(max-width:700px){
+ .mushaf-continuous-reader .mushaf-continuous-page{
+   min-height:0!important;
+   margin:0 auto 14px!important;
+   border:1px solid #c9bd9c;
+   box-shadow:0 3px 10px #263b2518;
+   background:#fffdf5;
+ }
+ .mushaf-continuous-reader .mushaf-page-number{width:30px;height:22px;margin:4px auto 6px;font-size:10px}
+ .mushaf-continuous-reader .mushaf-page-placeholder{aspect-ratio:.707}
+}
