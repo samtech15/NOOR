@@ -417,3 +417,9 @@ main{max-width:1180px;padding-top:28px}
 .mushaf-continuous-reader .mushaf-page-art svg .ayahPolygon{pointer-events:all;fill:transparent;fill-opacity:0;cursor:pointer}
 .mushaf-continuous-reader .mushaf-page-art svg{overflow:visible;max-width:100%;height:auto!important}
 .mushaf-continuous-reader .mushaf-continuous-page{contain:layout style;}
+
+
+/* Center the zoomed printed page and allow the reader to pan to either edge. */
+.mushaf-continuous-reader .mushaf-continuous-page{display:flex;flex-direction:column;align-items:center;}
+.mushaf-continuous-reader .mushaf-page-art{flex:0 0 auto;max-width:none;}
+.mushaf-continuous-viewport{touch-action:pan-x pan-y;}
