@@ -50,7 +50,7 @@ export default function HadithLibrary({ mode, onCopy, onShare }: {
   const visibleCategories = useMemo(() => {
     if (mode === "adhkar") {
       const terms = ["دعاء", "أذكار", "ذكر", "الدعاء", "الاستغفار"];
-      return categories.filter(c => terms.some(t => c.title.includes(t)));
+      const matches = categories.filter(c => terms.some(t => c.title.includes(t)));\n      return matches.length ? matches : categories;
     }
     return categories;
   }, [categories, mode]);
@@ -138,7 +138,7 @@ export default function HadithLibrary({ mode, onCopy, onShare }: {
         <button onClick={() => setSaved(v => v.includes(detail.id) ? v.filter(x => x !== detail.id) : [...v, detail.id])}><Bookmark size={16}/>{saved.includes(detail.id) ? "إزالة من المحفوظات" : "حفظ الحديث"}</button>
       </div>
       <p className="library-attribution">المصدر: الموسوعة الحديثية – HadeethEnc. نُقل النص والشرح والدرجة كما وردت في المصدر دون تعديل.</p>
-      <a href={`https://hadeethenc.com/ar/browse/hadith/${detail.id}`} target="_blank" rel="noreferrer">فتح صفحة الحديث في المصدر <ExternalLink size={14}/></a>
+      <a href="https://hadeethenc.com/ar/home" target="_blank" rel="noreferrer">فتح صفحة الحديث في المصدر <ExternalLink size={14}/></a>
     </article>}
     {!detail && !loading && lastPage > 1 && <div className="library-pagination">
       <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))}><ChevronRight size={16}/> السابق</button>
