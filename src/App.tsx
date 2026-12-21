@@ -16,6 +16,19 @@ function MushafContinuousPage({page,riwaya,zoom,rootRef,onVisible,onAyah}:{page:
  const [failed,setFailed]=useState(false);
  const [retry,setRetry]=useState(0);
  useEffect(()=>{
+  if(page>2||!markup)return;
+  const svg=hostRef.current?.querySelector("svg");
+  if(!svg)return;
+  try{
+   const box=svg.getBBox();
+   if(box.width>0&&box.height>0){
+    const pad=Math.max(2,Math.min(box.width,box.height)*0.012);
+    svg.setAttribute("viewBox",`${box.x-pad} ${box.y-pad} ${box.width+pad*2} ${box.height+pad*2}`);
+    svg.setAttribute("preserveAspectRatio","xMidYMid meet");
+   }
+  }catch{/* Keep the publisher-supplied viewBox if measurement is unavailable. */}
+ },[markup,page,riwaya]);
+ useEffect(()=>{
   const host=hostRef.current;
   if(!host)return;
   let live=true;
