@@ -1,0 +1,151 @@
+import { useEffect, useMemo, useState } from "react";
+import { Bookmark, BookOpen, ChevronLeft, ChevronRight, ExternalLink, Search, Share2, Copy } from "lucide-react";
+
+type Category = { id: string; title: string; hadeeths_count?: string; parent_id?: string | null };
+type HadithSummary = { id: string; title: string; translations?: string[] };
+type HadithDetail = {
+  id: string; title: string; hadeeth: string; attribution?: string; grade?: string;
+  explanation?: string; hints?: string[]; words_meanings?: { word: string; meaning: string }[];
+  reference?: string; hadeeth_intro?: string;
+};
+const API = "https://hadeethenc.com/api/v1";
+const SAVED_KEY = "noor-hadeethenc-saved";
+const sourceLinks = [
+  { name: "الدرر السنية", url: "https://dorar.net/" },
+  { name: "موسوعة الأحاديث الصحيحة", url: "https://surahquran.com/Encyclopedia-Sahih-Prophetic-Hadiths.html" },
+];
+
+export default function HadithLibrary({ mode, onCopy, onShare }: {
+  mode: "hadith" | "adhkar"; onCopy: (text: string) => void; onShare: (text: string) => void;
+}) {
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [categoryId, setCategoryId] = useState("");
+  const [items, setItems] = useState<HadithSummary[]>([]);
+  const [detail, setDetail] = useState<HadithDetail | null>(null);
+  const [page, setPage] = useState(1);
+  const [lastPage, setLastPage] = useState(1);
+  const [query, setQuery] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [detailLoading, setDetailLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [saved, setSaved] = useState<string[]>(() => {
+    try { const value = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); return Array.isArray(value) ? value : []; }
+    catch { return []; }
+  });
+
+  useEffect(() => {
+    let live = true;
+    setLoading(true); setError("");
+    fetch(`${API}/categories/list/?language=ar`)
+      .then(r => { if (!r.ok) throw new Error("categories"); return r.json(); })
+      .then((data: Category[]) => {
+        if (!Array.isArray(data)) throw new Error("categories");
+        if (live) setCategories(data);
+      })
+      .catch(() => { if (live) setError("تعذر تحميل فهرس الموسوعة الحديثية. تحقق من الاتصال ثم أعد المحاولة."); })
+      .finally(() => { if (live) setLoading(false); });
+    return () => { live = false; };
+  }, []);
+
+  const visibleCategories = useMemo(() => {
+    if (mode === "adhkar") {
+      const terms = ["دعاء", "أذكار", "ذكر", "الدعاء", "الاستغفار"];
+      return categories.filter(c => terms.some(t => c.title.includes(t)));
+    }
+    return categories;
+  }, [categories, mode]);
+
+  useEffect(() => {
+    if (!visibleCategories.length) return;
+    if (!visibleCategories.some(c => c.id === categoryId)) {
+      const preferred = mode === "adhkar" ? visibleCategories.find(c => /دعاء|أذكار|ذكر/.test(c.title)) : visibleCategories[0];
+      setCategoryId(preferred?.id || "");
+    }
+  }, [visibleCategories, categoryId, mode]);
+
+  useEffect(() => {
+    if (!categoryId) return;
+    let live = true;
+    setLoading(true); setError(""); setDetail(null);
+    fetch(`${API}/hadeeths/list/?language=ar&category_id=${encodeURIComponent(categoryId)}&page=${page}&per_page=20`)
+      .then(r => { if (!r.ok) throw new Error("list"); return r.json(); })
+      .then(data => {
+        if (!Array.isArray(data?.data)) throw new Error("list");
+        if (live) { setItems(data.data); setLastPage(Number(data.meta?.last_page || 1)); }
+      })
+      .catch(() => { if (live) setError("تعذر تحميل الأحاديث في هذا الباب. جرّب بابًا آخر أو أعد المحاولة."); })
+      .finally(() => { if (live) setLoading(false); });
+    return () => { live = false; };
+  }, [categoryId, page]);
+
+  useEffect(() => { try { localStorage.setItem(SAVED_KEY, JSON.stringify(saved)); } catch { /* storage may be unavailable */ } }, [saved]);
+
+  const selectedCategory = visibleCategories.find(c => c.id === categoryId);
+  const filteredItems = useMemo(() => {
+    const q = query.trim().toLocaleLowerCase("ar");
+    return q ? items.filter(x => x.title.toLocaleLowerCase("ar").includes(q)) : items;
+  }, [items, query]);
+
+  async function openHadith(id: string) {
+    setDetailLoading(true); setError("");
+    try {
+      const r = await fetch(`${API}/hadeeths/one/?language=ar&id=${encodeURIComponent(id)}`);
+      if (!r.ok) throw new Error("detail");
+      const data = await r.json();
+      if (!data?.hadeeth || !data?.grade) throw new Error("incomplete");
+      setDetail(data);
+    } catch { setError("تعذر تحميل نص الحديث وشرحه كاملًا. حاول مرة أخرى."); }
+    finally { setDetailLoading(false); }
+  }
+
+  return <section className="hadith-library">
+    <div className="library-intro">
+      <span className="eyebrow">موسوعة علمية متجددة</span>
+      <h1>{mode === "adhkar" ? "الأدعية والأذكار المأثورة" : "موسوعة الحديث النبوي"}</h1>
+      <p>نص الحديث كاملًا، ودرجته، وشرحه، وفوائده، ومعاني المفردات، ومراجعه؛ من الموسوعة الحديثية بموقع HadeethEnc.</p>
+      <div className="library-count"><BookOpen size={17}/><b>{categories.length.toLocaleString("ar-DZ")}</b><span>بابًا وفهرسًا متاحًا للتصفح</span></div>
+    </div>
+    <div className="library-tools">
+      <label className="library-category">التصنيف
+        <select value={categoryId} onChange={e => { setCategoryId(e.target.value); setPage(1); setDetail(null); }}>
+          {visibleCategories.map(c => <option key={c.id} value={c.id}>{c.title} {c.hadeeths_count ? `· ${c.hadeeths_count}` : ""}</option>)}
+        </select>
+      </label>
+      <label className="library-search"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="ابحث في أحاديث هذا الباب…"/></label>
+    </div>
+    {error && <p className="error">{error}</p>}
+    {loading && <p className="library-loading">جارٍ تحميل المحتوى العلمي…</p>}
+    {!loading && !detail && <div className="library-list">
+      {filteredItems.map(item => <button className="library-item" key={item.id} onClick={() => void openHadith(item.id)}>
+        <span>{item.title}</span><ChevronLeft size={17}/>
+      </button>)}
+      {!filteredItems.length && <p className="muted">لا توجد نتائج في هذه الصفحة بهذا البحث.</p>}
+    </div>}
+    {detailLoading && <p className="library-loading">جارٍ تحميل الحديث وشرحه وتخريجه…</p>}
+    {detail && <article className="library-detail">
+      <button className="library-back" onClick={() => setDetail(null)}>→ العودة إلى القائمة</button>
+      <span className="eyebrow">حديث رقم {detail.id}</span>
+      <h2>{detail.title}</h2>
+      <p className="library-arabic">{detail.hadeeth}</p>
+      <div className="library-grade"><b>درجة الحديث: {detail.grade}</b>{detail.attribution && <span>{detail.attribution}</span>}</div>
+      {detail.explanation && <section><h3>شرح الحديث</h3><p>{detail.explanation}</p></section>}
+      {!!detail.hints?.length && <section><h3>الفوائد والهدايات</h3><ol>{detail.hints.map((hint, i) => <li key={i}>{hint}</li>)}</ol></section>}
+      {!!detail.words_meanings?.length && <section><h3>معاني المفردات</h3><dl>{detail.words_meanings.map((w, i) => <div key={i}><dt>{w.word}</dt><dd>{w.meaning}</dd></div>)}</dl></section>}
+      {detail.reference && <section><h3>التخريج والمراجع</h3><p className="library-reference">{detail.reference}</p></section>}
+      <div className="library-actions">
+        <button onClick={() => onCopy(detail.hadeeth)}><Copy size={16}/> نسخ المتن</button>
+        <button onClick={() => onShare(`${detail.hadeeth}\nالدرجة: ${detail.grade}\nالمصدر: HadeethEnc`)}><Share2 size={16}/> مشاركة</button>
+        <button onClick={() => setSaved(v => v.includes(detail.id) ? v.filter(x => x !== detail.id) : [...v, detail.id])}><Bookmark size={16}/>{saved.includes(detail.id) ? "إزالة من المحفوظات" : "حفظ الحديث"}</button>
+      </div>
+      <p className="library-attribution">المصدر: الموسوعة الحديثية – HadeethEnc. نُقل النص والشرح والدرجة كما وردت في المصدر دون تعديل.</p>
+      <a href={`https://hadeethenc.com/ar/browse/hadith/${detail.id}`} target="_blank" rel="noreferrer">فتح صفحة الحديث في المصدر <ExternalLink size={14}/></a>
+    </article>}
+    {!detail && !loading && lastPage > 1 && <div className="library-pagination">
+      <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))}><ChevronRight size={16}/> السابق</button>
+      <span>صفحة {page.toLocaleString("ar-DZ")} من {lastPage.toLocaleString("ar-DZ")}</span>
+      <button disabled={page >= lastPage} onClick={() => setPage(p => Math.min(lastPage, p + 1))}>التالي <ChevronLeft size={16}/></button>
+    </div>}
+    <div className="library-sources"><b>مراجع إضافية</b>{sourceLinks.map(s => <a key={s.url} href={s.url} target="_blank" rel="noreferrer">{s.name} <ExternalLink size={13}/></a>)}</div>
+    <p className="library-note">يُعرض محتوى HadeethEnc مع نسبته إلى مصدره. الدرر السنية وموسوعة سور القرآن متاحتان كرابطين مرجعيين؛ ولا ننسخ قواعد بياناتهما جماعيًا أو ننسب محتواهما إلى نور دون إذن وترخيص.</p>
+  </section>;
+}
