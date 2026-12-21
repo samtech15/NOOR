@@ -39,8 +39,9 @@ function MushafContinuousPage({page,riwaya,zoom,rootRef,onVisible,onAyah}:{page:
   loader.observe(host);tracker.observe(host);
   return()=>{live=false;loader.disconnect();tracker.disconnect()};
  },[page,riwaya,retry]);
- return <div ref={hostRef} className="mushaf-continuous-page" data-page={page} style={{width:`${zoom}%`,aspectRatio:"0.707",margin:"0 auto"}} onClick={e=>onAyah(e,page)}>
+ return <div ref={hostRef} className="mushaf-continuous-page" data-page={page} style={{width:`${zoom}%`,margin:"0 auto"}} onClick={e=>onAyah(e,page)}>
   {markup?<div className="mushaf-page-art" dangerouslySetInnerHTML={{__html:markup}}/>:failed?<button className="mushaf-page-retry" onClick={()=>{setFailed(false);setRetry(v=>v+1)}}>تعذر تحميل الصفحة {page} — أعد المحاولة</button>:<div className="mushaf-page-placeholder">تحميل الصفحة {page}…</div>}
+  <span className="mushaf-page-number" aria-label={`رقم الصفحة ${page}`}>{page}</span>
  </div>
 }
 
