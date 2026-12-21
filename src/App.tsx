@@ -52,6 +52,7 @@ function QuranReader({surah,onBack}:{surah:Surah,onBack:()=>void}){
  const [error,setError]=useState("");
  const [indexRetry,setIndexRetry]=useState(0);
  const [selectedAyah,setSelectedAyah]=useState<SelectedAyah|null>(null);
+ const [indexOpen,setIndexOpen]=useState(false);
  const [pageInput,setPageInput]=useState("1");
  const [saved,setSaved]=useState<string[]>(()=>readStoredArray<string>("noor-mushaf-pages"));
  const [reciter,setReciter]=useState("ar.alafasy");
@@ -148,17 +149,26 @@ function QuranReader({surah,onBack}:{surah:Surah,onBack:()=>void}){
  return <section className="mushaf-reader mushaf-continuous-reader">
   <div className="mushaf-toolbar"><button onClick={onBack}>← الفهرس</button><div className="mushaf-heading"><strong>مصحف المدينة المنورة</strong><small>مصحف متصل · 604 صفحة · مجمع الملك فهد</small></div></div>
   <div className="mushaf-controls">
+   <label>السورة<select value={currentSurah?.number||surah.number} onChange={e=>{const chosen=index.find(x=>x.number===Number(e.target.value));if(chosen)go(chosen.pageNumber)}}>{index.map(x=><option key={x.number} value={x.number}>{x.number}. {x.nameArabic}</option>)}</select></label>
+   <button onClick={()=>setIndexOpen(true)}>▦ فهرس الصفحات</button>
    <label>الرواية<select value={riwaya} onChange={e=>{setRiwaya(e.target.value as "hafs"|"warsh");setPage(1);setPageInput("1");setPlaying(false);setSelectedAyah(null);audioRef.current?.pause()}}><option value="hafs">حفص عن عاصم</option><option value="warsh">ورش عن نافع</option></select></label>
-   <label>رقم الصفحة<input type="number" min="1" max="604" value={pageInput} onChange={e=>setPageInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")go(Number(pageInput))}}/></label>
-   <button onClick={()=>go(Number(pageInput))}>انتقال</button>
-   <button className={saved.includes(`${riwaya}:${page}`)?"saved-page":""} onClick={toggleSave}>{saved.includes(`${riwaya}:${page}`)?"★ محفوظة":"☆ حفظ الموضع"}</button>
+   <label>صفحة<input type="number" min="1" max="604" value={pageInput} onChange={e=>setPageInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")go(Number(pageInput))}}/></label>
+   <button onClick={()=>go(Number(pageInput))}>اذهب</button>
+   <button className={saved.includes(`${riwaya}:${page}`)?"saved-page":""} onClick={toggleSave}>{saved.includes(`${riwaya}:${page}`)?"★ محفوظة":"☆ حفظ"}</button>
   </div>
   <div className="mushaf-view-tools"><span>حجم العرض</span><button onClick={()=>setZoom(v=>Math.max(70,v-10))}>−</button><b>{zoom}%</b><button onClick={()=>setZoom(v=>Math.min(130,v+10))}>+</button><button onClick={()=>setZoom(100)}>ملاءمة الشاشة</button><button className={autoScroll?"active":""} onClick={()=>setAutoScroll(v=>!v)}>{autoScroll?"إيقاف التمرير":"▶ تمرير تلقائي"}</button><label>السرعة<select value={scrollSpeed} onChange={e=>setScrollSpeed(Number(e.target.value))}><option value="0.5">بطيء</option><option value="1">متوسط</option><option value="2">سريع</option><option value="3">أسرع</option></select></label></div>
   <div className="mushaf-status"><span>{currentSurah?.nameArabic||"المصحف الشريف"}</span><span>صفحة {page} / 604</span><span>{riwaya==="hafs"?"حفص":"ورش"}</span></div>
   {loading&&<div className="mushaf-loading">جارٍ تجهيز المصحف…</div>}
   {error&&<div className="error"><p>{error}</p><button onClick={()=>{setError("");setLoading(true);setIndexRetry(v=>v+1)}}>إعادة المحاولة</button></div>}
   {!loading&&!error&&<div className="mushaf-viewport mushaf-continuous-viewport" ref={mushafViewportRef}>
-   {Array.from({length:totalPages},(_,i)=>i+1).map(p=><MushafContinuousPage key={`${riwaya}-${p}`} page={p} riwaya={riwaya} zoom={zoom} rootRef={mushafViewportRef} onVisible={p=>{setPage(p);setPageInput(String(p));saveStored("noor-mushaf-last",{riwaya,page:p})}} onAyah={handlePageClick}/>)}
+   {Array.from({length:totalPages},(_,i)=>i+1).map(p=><MushafContinuousPage key={`${riwaya}-${p}`} page={p} riwaya={riwaya} zoom={zoom} rootRef={mushafViewportRef} onVisible={p=>{setPage(p);setPageInput(String(p));saveStored("noor-mushaf-last",{riwaya,page:p})}} onAyah={e=>{setAutoScroll(v=>!v);handlePageClick(e,p)}}/>)}
+  </div>}
+  {indexOpen&&<div className="mushaf-index-backdrop" onClick={()=>setIndexOpen(false)}>
+   <div className="mushaf-index-sheet" onClick={e=>e.stopPropagation()}>
+    <header><div><strong>فهرس المصحف</strong><small>اختر صورة الصفحة للانتقال إليها مباشرة</small></div><button onClick={()=>setIndexOpen(false)}>إغلاق ✕</button></header>
+    <div className="mushaf-index-surahs"><strong>السور</strong>{index.map(x=><button key={x.number} onClick={()=>{setIndexOpen(false);go(x.pageNumber)}}>{x.number}. {x.nameArabic}</button>)}</div>
+    <div className="mushaf-index-grid">{Array.from({length:totalPages},(_,i)=>i+1).map(p=><button key={p} className={p===page?"current":""} onClick={()=>{setIndexOpen(false);go(p)}}><img loading="lazy" decoding="async" src={`./mushaf/${riwaya}/svg/${String(p).padStart(3,"0")}.svg`} alt={`صفحة ${p}`}/><span>صفحة {p}</span></button>)}</div>
+   </div>
   </div>}
   {selectedAyah&&<div className="selected-ayah"><strong>الآية {selectedAyah.ayah} · سورة {index.find(x=>x.number===selectedAyah.surah)?.nameArabic||selectedAyah.surah}</strong><small>تم تحديد موضع القراءة؛ يمكنك تشغيل التلاوة من هذه الآية.</small></div>}
   <div className="mushaf-audio"><strong>التلاوة المتتابعة</strong>{riwaya==="hafs"?<><div className="mushaf-audio-controls"><label>القارئ<select value={reciter} onChange={e=>setReciter(e.target.value)}><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.husary">محمود خليل الحصري</option><option value="ar.minshawi">محمد صديق المنشاوي</option></select></label><label>السرعة<select value={speed} onChange={e=>setSpeed(Number(e.target.value))}><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button onClick={()=>{setAudioError("");setAudioGlobal(selectedAyah?.global||1);setPlaying(true)}}>▶ استمع</button><button onClick={()=>{setPlaying(false);audioRef.current?.pause()}}>إيقاف</button></div><audio ref={audioRef} hidden src={`https://cdn.islamic.network/quran/audio/64/${reciter}/${audioGlobal}.mp3`} onEnded={()=>{if(audioGlobal>=6236)setPlaying(false);else setAudioGlobal(v=>v+1)}} onError={()=>setAudioError("تعذر تحميل هذا المقطع الصوتي.")}/>{audioError&&<small className="error">{audioError}</small>}<small>{playing?"التلاوة تعمل بالتتابع.":"اختر آية من المصحف أو ابدأ من أول القرآن."}</small></>:<small>تلاوة ورش ستظل معطلة حتى يتوفر مصدر صوت موثوق مطابق للرواية.</small>}</div>
