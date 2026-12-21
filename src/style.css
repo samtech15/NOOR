@@ -213,3 +213,42 @@ main{max-width:1180px;padding-top:28px}
   .selected-ayah{flex:0 0 auto;margin:2px 0;padding:6px 8px;font-size:10px}
   .mushaf-loading{flex:1;display:grid;place-items:center;padding:20px}
 }
+
+
+/* Continuous, vertically stitched Madinah Mushaf reader */
+.mushaf-continuous-reader .mushaf-status{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 10px;margin:4px 0;background:#e8efe4;border-radius:8px;color:#31553d;font-size:11px}
+.mushaf-continuous-viewport{position:relative;display:block;width:100%;height:min(78vh,980px);min-height:420px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scroll-behavior:auto;background:#e9e5d8;padding:0 5px}
+.mushaf-continuous-page{position:relative;display:block;box-sizing:border-box;overflow:visible;background:#fffdf4;border:1px solid #d8cda9;box-shadow:0 3px 12px #4a3d2412;margin:0 auto 9px!important;min-height:240px}
+.mushaf-page-art{width:100%;height:auto;line-height:0}
+.mushaf-page-art svg{display:block;width:100%;height:auto!important;max-width:none;max-height:none}
+.mushaf-page-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#87917f;font:14px Amiri;background:linear-gradient(180deg,#fffdf4,#f5f2e7)}
+.mushaf-page-retry{position:absolute;inset:0;width:100%;border:0;background:#fff8e9;color:#875a37;font:13px 'IBM Plex Sans Arabic'}
+.mushaf-continuous-reader .mushaf-controls{margin:4px 0}
+.mushaf-continuous-reader .mushaf-view-tools{margin:4px 0}
+@media(max-width:700px){
+ .mushaf-continuous-reader{position:fixed;inset:0;z-index:1000;width:100vw;height:100dvh;max-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;overflow:hidden;margin:0;padding:calc(env(safe-area-inset-top) + 4px) 5px calc(env(safe-area-inset-bottom) + 5px);border:0;border-radius:0;background:#f4f7ed}
+ .mushaf-continuous-reader .mushaf-toolbar{flex:0 0 auto;min-height:40px;margin:-4px -5px 0;padding:6px 8px;border-radius:0;gap:6px}
+ .mushaf-continuous-reader .mushaf-toolbar>button{padding:5px 8px;font-size:10px}
+ .mushaf-continuous-reader .mushaf-heading strong{font-size:15px}
+ .mushaf-continuous-reader .mushaf-heading small{font-size:8px}
+ .mushaf-continuous-reader .mushaf-controls{flex:0 0 auto;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:3px;padding:0;margin:2px 0}
+ .mushaf-continuous-reader .mushaf-controls label{font-size:9px;gap:3px}
+ .mushaf-continuous-reader .mushaf-controls select,.mushaf-continuous-reader .mushaf-controls input{max-width:86px;width:auto;padding:4px;font-size:9px}
+ .mushaf-continuous-reader .mushaf-controls input{width:42px}
+ .mushaf-continuous-reader .mushaf-controls button{padding:5px 6px;font-size:9px;white-space:nowrap}
+ .mushaf-continuous-reader .mushaf-view-tools{flex:0 0 auto;display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:4px;margin:1px 0;padding:4px;border-radius:7px;font-size:9px}
+ .mushaf-continuous-reader .mushaf-view-tools button,.mushaf-continuous-reader .mushaf-view-tools select{flex:0 0 auto;padding:4px 6px;font-size:9px}
+ .mushaf-continuous-reader .mushaf-view-tools span{display:none}
+ .mushaf-continuous-reader .mushaf-status{flex:0 0 auto;margin:1px 0;padding:4px 7px;font-size:9px}
+ .mushaf-continuous-viewport{flex:1 1 auto;width:100%;height:auto;min-height:0;max-height:none;padding:0 2px;border:0;border-radius:0;background:#f4f7ed;overscroll-behavior:contain;touch-action:pan-y}
+ .mushaf-continuous-page{margin:0 auto 5px!important;border:0;border-bottom:1px solid #d6ddce;box-shadow:none;background:#f4f7ed;min-height:160px}
+ .mushaf-page-placeholder{background:#f4f7ed;font-size:11px}
+ .mushaf-continuous-reader .mushaf-audio{flex:0 0 auto;max-height:88px;overflow:auto;margin:2px 0 0;padding:5px 7px;gap:2px;border-radius:8px}
+ .mushaf-continuous-reader .mushaf-audio>strong{font-size:10px}
+ .mushaf-continuous-reader .mushaf-audio-controls{display:flex;flex-wrap:nowrap;gap:4px;margin:1px 0}
+ .mushaf-continuous-reader .mushaf-audio-controls label{font-size:8px;gap:3px}
+ .mushaf-continuous-reader .mushaf-audio-controls select,.mushaf-continuous-reader .mushaf-audio-controls button{max-width:105px;padding:4px 5px;font-size:9px}
+ .mushaf-continuous-reader .mushaf-audio>small{font-size:8px}
+ .mushaf-continuous-reader .selected-ayah{flex:0 0 auto;margin:1px 0;padding:4px 6px;font-size:9px}
+ .mushaf-continuous-reader .mushaf-loading{flex:1;display:grid;place-items:center}
+}
