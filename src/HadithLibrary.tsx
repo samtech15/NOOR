@@ -11,6 +11,13 @@ type HadithDetail = {
 };
 const API = "https://hadeethenc.com/api/v1";
 const SAVED_KEY = "noor-hadeethenc-saved";
+const localAdhkar: HadithDetail[] = [
+  {id:"dua-1",title:"دعاء جامع لخيري الدنيا والآخرة",hadeeth:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.",grade:"دعاء قرآني",reference:"سورة البقرة: 201",explanation:"دعاء جامع يسأل الله به العبد خير الدنيا والآخرة والنجاة من النار.",hints:["الجمع بين صلاح الدنيا والآخرة.","استحباب الدعاء بالألفاظ القرآنية الجامعة."]},
+  {id:"dua-2",title:"دعاء الثبات على الهداية",hadeeth:"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ.",grade:"دعاء قرآني",reference:"سورة آل عمران: 8",explanation:"سؤال الله الثبات على الحق والرحمة؛ فالقلوب تحتاج إلى تثبيت الله.",hints:["طلب الثبات بعد الهداية.","افتقار العبد إلى رحمة الله."]},
+  {id:"dua-3",title:"دعاء طلب العلم",hadeeth:"رَبِّ زِدْنِي عِلْمًا.",grade:"دعاء قرآني",reference:"سورة طه: 114",explanation:"دعاء بطلب الزيادة في العلم النافع والفهم والعمل الصالح.",hints:["فضل العلم النافع.","التواضع ودوام التعلم."]},
+  {id:"dua-4",title:"ذكر التسبيح",hadeeth:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",grade:"ذكر ثابت في السنة",reference:"صحيح البخاري وصحيح مسلم",explanation:"تنزيه الله تعالى عن كل نقص مع الثناء عليه وحمده.",hints:["الجمع بين التسبيح والحمد.","الإكثار من ذكر الله."]},
+  {id:"dua-5",title:"دعاء الاستغفار",hadeeth:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.",grade:"ذكر مشروع",reference:"صيغة استغفار عامة",explanation:"طلب المغفرة من الله والرجوع إليه بالتوبة الصادقة.",hints:["دوام الاستغفار.","الجمع بين الندم وترك الذنب والعزم على عدم العودة."]}
+];
 const sourceLinks = [
   { name: "الدرر السنية", url: "https://dorar.net/" },
   { name: "موسوعة الأحاديث الصحيحة", url: "https://surahquran.com/Encyclopedia-Sahih-Prophetic-Hadiths.html" },
@@ -135,11 +142,11 @@ export default function HadithLibrary({ mode, onCopy, onShare }: {
     <div className="library-wheel-panel">
       <div className="library-wheel-heading"><b>{mode === "adhkar" ? "عجلة الذكر" : "عجلة الحديث"}</b><span>دع الاختيار العشوائي يفتح لك بابًا جديدًا</span></div>
       <div className="library-wheel-stage"><i className="library-wheel-pointer"/><motion.div className="library-wheel" animate={{ rotate: wheelAngle }} transition={{ duration: 4.2, ease: [0.12, 0.72, 0.12, 1] }}><div className="library-wheel-center">نور<small>NOOR</small></div></motion.div></div>
-      <button className="library-wheel-spin" disabled={wheelBusy || !filteredItems.length} onClick={spinLibraryWheel}>{wheelBusy ? "جارٍ تدوير العجلة…" : "✦ أدر العجلة واختر"}</button>
+      <button className="library-wheel-spin" disabled={wheelBusy || (!filteredItems.length && mode !== "adhkar")} onClick={spinLibraryWheel}>{wheelBusy ? "جارٍ تدوير العجلة…" : "✦ أدر العجلة واختر"}</button>
     </div>
     {error && <p className="error">{error}</p>}
     {loading && <p className="library-loading">جارٍ تحميل المحتوى العلمي…</p>}
-    {!loading && mode === "adhkar" && !visibleCategories.length && <p className="library-note">لا يعرض المصدر حاليًا تصنيفًا مستقلًا للأدعية في هذا الفهرس. افتح قسم الأذكار في المراجع الخارجية أدناه بدل عرض أحاديث عامة على أنها أدعية.</p>}
+    {!loading && mode === "adhkar" && !visibleCategories.length && <p className="library-note">مجموعة أذكار وأدعية مختارة من القرآن والأذكار المشروعة؛ مع بيان مصدر كل نص وعدم خلطها بالأحاديث.</p>}{!loading && mode === "adhkar" && !visibleCategories.length && !detail && <div className="library-list">{localAdhkar.map(x=><button className="library-item" key={x.id} onClick={()=>setDetail(x)}><span>{x.title}</span><ChevronLeft size={17}/></button>)}</div>}
     {!loading && !detail && <div className="library-list">
       {filteredItems.map(item => <button className="library-item" key={item.id} onClick={() => void openHadith(item.id)}>
         <span>{item.title}</span><ChevronLeft size={17}/>
