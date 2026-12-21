@@ -21,7 +21,8 @@
     "lucide-react": "^0.468.0",
     "framer-motion": "^11.15.0",
     "adhan": "^4.4.6",
-    "@capacitor/local-notifications": "^7.0.0"
+    "@capacitor/local-notifications": "^7.0.0",
+    "@capacitor/geolocation": "^7.1.5"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3",
