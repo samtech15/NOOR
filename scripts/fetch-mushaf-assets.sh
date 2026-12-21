@@ -10,16 +10,17 @@ git -C "$WORK_DIR" sparse-checkout set \
   mushafs/hafs/kfqc/svg \
   mushafs/hafs/kfqc/json \
   mushafs/warsh/kfqc/svg \
-  mushafs/warsh/kfqc/json \
-  LICENSE NOTICE.md
+  mushafs/warsh/kfqc/json
 
 mkdir -p public/mushaf/hafs public/mushaf/warsh public/mushaf/licenses
 cp -R "$WORK_DIR/mushafs/hafs/kfqc/svg" public/mushaf/hafs/
 cp "$WORK_DIR/mushafs/hafs/kfqc/json/surah.json" public/mushaf/hafs/surah.json
 cp -R "$WORK_DIR/mushafs/warsh/kfqc/svg" public/mushaf/warsh/
 cp "$WORK_DIR/mushafs/warsh/kfqc/json/surah.json" public/mushaf/warsh/surah.json
-cp "$WORK_DIR/LICENSE" public/mushaf/licenses/LICENSE
-cp "$WORK_DIR/NOTICE.md" public/mushaf/licenses/NOTICE.md
+git -C "$WORK_DIR" show HEAD:LICENSE > public/mushaf/licenses/LICENSE
+if git -C "$WORK_DIR" cat-file -e HEAD:NOTICE.md 2>/dev/null; then
+  git -C "$WORK_DIR" show HEAD:NOTICE.md > public/mushaf/licenses/NOTICE.md
+fi
 
 HAFS_COUNT=$(find public/mushaf/hafs/svg -maxdepth 1 -regextype posix-extended -regex '.*/[0-9]{3}\.svg' | wc -l)
 WARSH_COUNT=$(find public/mushaf/warsh/svg -maxdepth 1 -regextype posix-extended -regex '.*/[0-9]{3}\.svg' | wc -l)
