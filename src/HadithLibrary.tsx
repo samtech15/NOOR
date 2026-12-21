@@ -50,7 +50,8 @@ export default function HadithLibrary({ mode, onCopy, onShare }: {
   const visibleCategories = useMemo(() => {
     if (mode === "adhkar") {
       const terms = ["دعاء", "أذكار", "ذكر", "الدعاء", "الاستغفار"];
-      const matches = categories.filter(c => terms.some(t => c.title.includes(t)));\n      return matches.length ? matches : categories;
+      const matches = categories.filter(c => terms.some(t => c.title.includes(t)));
+      return matches.length ? matches : categories;
     }
     return categories;
   }, [categories, mode]);
