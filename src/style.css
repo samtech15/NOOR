@@ -89,3 +89,41 @@
 
 .brand-logo{width:48px;height:48px;object-fit:contain;display:block;filter:drop-shadow(0 3px 5px #082c2533)}
 .brand{gap:9px}
+
+/* NOOR v2: editorial home, prayer strip and persistent bottom navigation */
+.layout{display:block;max-width:1180px;padding-bottom:94px}
+.layout>aside{display:none}
+main{max-width:1180px;padding-top:28px}
+.bottom-nav{position:fixed;z-index:50;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:clamp(2px,2vw,18px);padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:rgba(255,253,247,.96);border-top:1px solid #ded7c7;box-shadow:0 -6px 24px #142f2110;backdrop-filter:blur(14px)}
+.bottom-nav button{display:flex;flex:1;max-width:130px;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:10px;padding:7px 3px;background:transparent;color:#738174;font:11px 'IBM Plex Sans Arabic'}
+.bottom-nav button.active{background:#e7eee4;color:#14553e}
+.bottom-nav button span{white-space:nowrap}
+.daily-card,.prayer-card{margin:18px 0;border:1px solid #e1d8c4;border-radius:18px;background:#fffdf7;padding:20px 22px;box-shadow:0 8px 24px #203a2510}
+.daily-card{background:linear-gradient(135deg,#fdfaf0,#f0ead8);border-color:#d8c69d}
+.daily-top,.prayer-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#9b8049;font-size:11px}
+.daily-card h2{font:700 clamp(25px,4vw,38px)/1.8 Amiri,serif;text-align:center;color:#174b37;margin:13px 0 5px}
+.daily-card p{text-align:center;color:#69786b;font-size:13px}
+.daily-card>small{display:block;text-align:center;color:#9a8557;font-size:11px}
+.prayer-heading{justify-content:flex-start;color:#1a563f}
+.prayer-heading span{margin-right:auto;display:flex;align-items:center;gap:5px;color:#849083;font-size:10px}
+.prayer-card>p{font-size:12px;color:#829083}
+.prayer-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px}
+.prayer-grid>div{display:grid;gap:6px;text-align:center;padding:12px 4px;border-radius:11px;background:#edf2e9}
+.prayer-grid small{font-size:11px;color:#788778}
+.prayer-grid b{font-size:14px;color:#174b37;direction:ltr}
+.item-explanation{text-align:right;background:#f5f2e9;border:1px solid #e7dfce;border-radius:12px;padding:14px;margin:16px 0;line-height:2}
+.item-explanation h3{font:700 19px Amiri;color:#9a7c43;margin:8px 0 3px}
+.item-explanation p,.item-explanation li{font:13px/2 'IBM Plex Sans Arabic';color:#425548}
+.item-explanation ul{padding-right:22px;text-align:right}
+.dark .bottom-nav{background:rgba(9,35,28,.97);border-color:#315344}
+.dark .bottom-nav button{color:#a3b4a6}
+.dark .bottom-nav button.active{background:#1b4737;color:#e7d5a5}
+.dark .daily-card{background:linear-gradient(135deg,#16392e,#0e2c23);border-color:#345746}
+.dark .daily-card h2{color:#e8d6a8}
+.dark .daily-card p,.dark .daily-card>small{color:#bdc7b8}
+.dark .prayer-card{background:#0d3027;border-color:#315344}
+.dark .prayer-grid>div{background:#173d31}
+.dark .prayer-grid b{color:#e5d6ad}
+.dark .item-explanation{background:#15372c;border-color:#315344}
+.dark .item-explanation p,.dark .item-explanation li{color:#d4dfd2}
+@media(max-width:760px){main{padding:20px 14px 30px}.bottom-nav{gap:1px}.bottom-nav button{font-size:9px}.prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.daily-card,.prayer-card{padding:16px}.daily-top{align-items:flex-start;flex-direction:column;gap:3px}}
