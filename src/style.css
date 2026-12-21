@@ -328,3 +328,48 @@ main{max-width:1180px;padding-top:28px}
  .mushaf-continuous-reader .mushaf-page-number{width:30px;height:22px;margin:4px auto 6px;font-size:10px}
  .mushaf-continuous-reader .mushaf-page-placeholder{aspect-ratio:.707}
 }
+
+
+/* NOOR sourced hadith and adhkar library */
+.hadith-library{max-width:900px;margin:0 auto;color:inherit}
+.library-intro{padding:26px;border:1px solid #d8c69d;border-radius:18px;background:linear-gradient(135deg,#fffdf5,#edf3e8);text-align:center}
+.library-intro h1{font:700 clamp(28px,5vw,40px) Amiri;color:#174b37;margin:6px 0}
+.library-intro p{max-width:680px;margin:8px auto;color:#718073;font-size:13px;line-height:2}
+.library-count{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:30px;background:#e4ecdf;color:#22553f;font-size:12px}
+.library-count b{font-size:16px;color:#a1844e}
+.library-tools{display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,1.5fr);gap:10px;margin:16px 0}
+.library-category,.library-search{display:flex;align-items:center;gap:8px;border:1px solid #dcd6c7;border-radius:10px;background:#fffdf7;padding:9px 12px;font-size:12px;color:#6c796c}
+.library-category select,.library-search input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#214634;font:12px 'IBM Plex Sans Arabic'}
+.library-list{display:grid;gap:8px}
+.library-item{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:right;width:100%;padding:15px 16px;border:1px solid #e2ddcf;border-radius:12px;background:#fffdf7;color:#234333;font:15px/1.9 Amiri}
+.library-item svg{flex:none;color:#a88b55}
+.library-item:active{background:#edf3e8}
+.library-loading{text-align:center;padding:28px;color:#8a805f;font-size:13px}
+.library-pagination{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px 0;color:#7a806f;font-size:12px}
+.library-pagination button,.library-back,.library-actions button{display:inline-flex;align-items:center;gap:6px;border:1px solid #d9d2c2;border-radius:9px;background:#fffdf7;color:#24513c;padding:9px 12px;font:12px 'IBM Plex Sans Arabic'}
+.library-pagination button:disabled{opacity:.35}
+.library-detail{margin:20px auto;padding:22px;border:1px solid #dfd6c2;border-radius:16px;background:#fffdf7;color:#243b2f}
+.library-detail h2{font:700 25px/1.8 Amiri;color:#174b37}
+.library-arabic{font:25px/2.2 Amiri;text-align:justify;white-space:pre-line;color:#182e23;padding:12px 0}
+.library-grade{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-radius:10px;background:#edf3e8;color:#24553d;font-size:12px}
+.library-grade span{color:#887344}
+.library-detail section{border-top:1px solid #e8e2d5;margin-top:16px;padding-top:10px;text-align:right}
+.library-detail section h3{font:700 20px Amiri;color:#a1844e;margin:4px 0}
+.library-detail section p,.library-detail li,.library-detail dd{font:14px/2.1 'IBM Plex Sans Arabic';white-space:pre-line}
+.library-detail ol{padding-right:24px}
+.library-detail dl{margin:0}.library-detail dl>div{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:8px 0;border-bottom:1px dashed #e5dfd0}
+.library-detail dt{font-weight:700;color:#956f37}.library-detail dd{margin:0}
+.library-reference{font-size:12px!important;color:#6d776d}
+.library-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.library-attribution,.library-note{font-size:11px;line-height:1.9;color:#858879}
+.library-attribution{margin-top:16px}
+.library-detail>a,.library-sources a{display:inline-flex;align-items:center;gap:5px;color:#176047;font-size:12px;text-decoration:none}
+.library-sources{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:16px;margin-top:20px;border-top:1px solid #e2ddcf;font-size:12px;color:#8d784b}
+.library-note{text-align:center;max-width:740px;margin:8px auto 0}
+.dark .library-intro{background:linear-gradient(135deg,#12392d,#0d3027);border-color:#315344}
+.dark .library-intro h1{color:#e4d3a5}
+.dark .library-count{background:#1c4435;color:#e7eadf}
+.dark .library-category,.dark .library-search,.dark .library-item,.dark .library-detail,.dark .library-pagination button,.dark .library-back,.dark .library-actions button{background:#0d3027;color:#eee9dc;border-color:#315344}
+.dark .library-category select,.dark .library-search input,.dark .library-arabic,.dark .library-detail h2{color:#eee9dc}
+.dark .library-grade{background:#1b4334;color:#eee9dc}
+@media(max-width:600px){.library-tools{grid-template-columns:1fr}.library-intro{padding:18px 14px}.library-detail{padding:15px}.library-arabic{font-size:22px}.library-detail dl>div{grid-template-columns:1fr;gap:2px}}
