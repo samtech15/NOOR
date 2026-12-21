@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -38,7 +38,14 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Upload APK
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --title "NOOR 1.0.0" --notes "First Android build of NOOR."
+          gh release upload v1.0.0 "$APK" --clobber
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: NOOR-Android-APK
