@@ -42,7 +42,7 @@ function QuranReader({surah,onBack}:{surah:Surah,onBack:()=>void}){
    <label>الرواية<select value={riwaya} onChange={e=>{const v=e.target.value as "hafs"|"warsh";setRiwaya(v);setPage(1);setPageInput("1");setPlaying(false);audioRef.current?.pause()}}><option value="hafs">حفص عن عاصم</option><option value="warsh">ورش عن نافع</option></select></label>
    <label>الصفحة<input type="number" min="1" max="604" value={pageInput} onChange={e=>setPageInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")go(Number(pageInput))}}/></label>
    <button onClick={()=>go(Number(pageInput))}>اذهب</button>
-   <button className={saved.includes(page)?"saved-page":""} onClick={toggleSave}>{saved.includes(`${riwaya}:${page}`)?"★ محفوظة":"☆ حفظ الصفحة"}</button>
+   <button className={saved.includes(`${riwaya}:${page}`)?"saved-page":""} onClick={toggleSave}>{saved.includes(`${riwaya}:${page}`)?"★ محفوظة":"☆ حفظ الصفحة"}</button>
   </div>
   <div className="mushaf-pagebar"><button disabled={page===1} onClick={()=>go(page-1)}>السابق</button><span>صفحة {page} من 604</span><button disabled={page===604} onClick={()=>go(page+1)}>التالي</button></div>
   <div className="mushaf-meta"><span>السورة: {currentSurah?.nameArabic||"—"}</span><span>الرواية: {riwaya==="hafs"?"حفص":"ورش"}</span><label>انتقال إلى سورة<select value={currentSurah?.number||1} onChange={e=>{const x=index.find(v=>v.number===Number(e.target.value));if(x)go(x.pageNumber)}}>{index.map(x=><option key={x.number} value={x.number}>{x.number}. {x.nameArabic}</option>)}</select></label></div>
