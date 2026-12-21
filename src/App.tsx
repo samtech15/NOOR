@@ -10,10 +10,42 @@ function Wheel({items,onPick,label="ابدأ الدوران"}:{items:{id:string,
 type QuranAyah={number:number,text:string,numberInSurah:number,page:number,juz:number};
 type MushafSurah={number:number,nameArabic:string,pageNumber:number,ayahCount:number,juzNumber:number};
 type SelectedAyah={surah:number,ayah:number,global:number};
+function MushafContinuousPage({page,riwaya,zoom,rootRef,onVisible,onAyah}:{page:number,riwaya:"hafs"|"warsh",zoom:number,rootRef:{current:HTMLDivElement|null},onVisible:(page:number)=>void,onAyah:(event:MouseEvent<HTMLDivElement>,page:number)=>void}){
+ const hostRef=useRef<HTMLDivElement|null>(null);
+ const [markup,setMarkup]=useState("");
+ const [failed,setFailed]=useState(false);
+ const [retry,setRetry]=useState(0);
+ useEffect(()=>{
+  const host=hostRef.current;
+  if(!host)return;
+  let live=true;
+  let requested=false;
+  const load=()=>{
+   if(requested)return;
+   requested=true;
+   fetch(`./mushaf/${riwaya}/svg/${String(page).padStart(3,"0")}.svg`)
+    .then(r=>{if(!r.ok)throw Error("page");return r.text()})
+    .then(svg=>{if(!svg.includes("<svg")||!svg.includes("ayahPolygon"))throw Error("invalid page");if(live)setMarkup(svg)})
+    .catch(()=>{if(live)setFailed(true)});
+  };
+  const root=rootRef.current;
+  if(typeof IntersectionObserver==="undefined"){load();return()=>{live=false}}
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+    if(entry.isIntersecting){load();if(entry.intersectionRatio>=0.35)onVisible(page)}
+   }
+  },{root,rootMargin:"1200px 0px",threshold:[0,0.35,0.65]});
+  observer.observe(host);
+  return()=>{live=false;observer.disconnect()};
+ },[page,riwaya,retry]);
+ return <div ref={hostRef} className="mushaf-continuous-page" data-page={page} style={{width:`${zoom}%`,aspectRatio:"0.707",margin:"0 auto"}} onClick={e=>onAyah(e,page)}>
+  {markup?<div className="mushaf-page-art" dangerouslySetInnerHTML={{__html:markup}}/>:failed?<button className="mushaf-page-retry" onClick={()=>{setFailed(false);setRetry(v=>v+1)}}>تعذر تحميل الصفحة {page} — أعد المحاولة</button>:<div className="mushaf-page-placeholder">تحميل الصفحة {page}…</div>}
+ </div>
+}
+
 function QuranReader({surah,onBack}:{surah:Surah,onBack:()=>void}){
  const [riwaya,setRiwaya]=useState<"hafs"|"warsh">("hafs");
  const [page,setPage]=useState(1);
- const [svg,setSvg]=useState("");
  const [index,setIndex]=useState<MushafSurah[]>([]);
  const [loading,setLoading]=useState(true);
  const [error,setError]=useState("");
@@ -24,36 +56,110 @@ function QuranReader({surah,onBack}:{surah:Surah,onBack:()=>void}){
  const [speed,setSpeed]=useState(1);
  const [playing,setPlaying]=useState(false);
  const [audioGlobal,setAudioGlobal]=useState(1);
- const audioRef=useRef<HTMLAudioElement|null>(null);const touchStart=useRef<number|null>(null);
+ const audioRef=useRef<HTMLAudioElement|null>(null);
  const [audioError,setAudioError]=useState("");
- const [zoom,setZoom]=useState(100);const [autoScroll,setAutoScroll]=useState(false);const [scrollSpeed,setScrollSpeed]=useState(1);const mushafViewportRef=useRef<HTMLDivElement|null>(null);
- useEffect(()=>{if(!autoScroll)return;let frame=0;let last=0;let active=true;const step=(now:number)=>{if(!active)return;const viewport=mushafViewportRef.current;if(viewport&&now-last>32){const max=viewport.scrollHeight-viewport.clientHeight;if(viewport.scrollTop<max){viewport.scrollTop=Math.min(max,viewport.scrollTop+scrollSpeed*0.55)}else{setAutoScroll(false)}last=now}frame=requestAnimationFrame(step)};frame=requestAnimationFrame(step);return()=>{active=false;cancelAnimationFrame(frame)}},[autoScroll,scrollSpeed]);
+ const [zoom,setZoom]=useState(100);
+ const [autoScroll,setAutoScroll]=useState(false);
+ const [scrollSpeed,setScrollSpeed]=useState(1);
+ const mushafViewportRef=useRef<HTMLDivElement|null>(null);
+ const initialJumpDone=useRef(false);
  const totalPages=604;
- const base="./mushaf";
- useEffect(()=>{let live=true;setLoading(true);setError("");fetch(`${base}/${riwaya}/surah.json`).then(r=>{if(!r.ok)throw Error("index");return r.json()}).then((d:MushafSurah[])=>{if(!Array.isArray(d)||d.length!==114)throw Error("index");if(live){setIndex(d);const savedState=JSON.parse(localStorage.getItem("noor-mushaf-last")||"null");const initial=savedState?.riwaya===riwaya?savedState.page:(d.find(x=>x.number===surah.number)?.pageNumber||1);setPage(Math.min(604,Math.max(1,initial)));setPageInput(String(Math.min(604,Math.max(1,initial))))}}).catch(()=>{if(live)setError("تعذر تحميل فهرس المصحف. تحقق من اتصال الإنترنت.")}).finally(()=>{if(live)setLoading(false)});return()=>{live=false}},[riwaya]);
- useEffect(()=>{let live=true;setLoading(true);setError("");setSvg("");fetch(`${base}/${riwaya}/svg/${String(page).padStart(3,"0")}.svg`).then(r=>{if(!r.ok)throw Error("page");return r.text()}).then(t=>{if(!t.includes("<svg")||!t.includes("ayahPolygon"))throw Error("invalid page");if(live){setSvg(t);setSelectedAyah(null);saveStored("noor-mushaf-last",{riwaya,page});}}).catch(()=>{if(live)setError("تعذر تحميل صفحة المصحف. أعد المحاولة أو تحقق من الإنترنت.")}).finally(()=>{if(live)setLoading(false)});return()=>{live=false}},[page,riwaya]);
+ useEffect(()=>{
+  if(!autoScroll)return;
+  let frame=0,last=0,active=true;
+  const step=(now:number)=>{
+   if(!active)return;
+   const viewport=mushafViewportRef.current;
+   if(viewport&&now-last>32){
+    const max=viewport.scrollHeight-viewport.clientHeight;
+    if(viewport.scrollTop<max)viewport.scrollTop=Math.min(max,viewport.scrollTop+scrollSpeed*0.55);
+    else setAutoScroll(false);
+    last=now;
+   }
+   frame=requestAnimationFrame(step);
+  };
+  frame=requestAnimationFrame(step);
+  return()=>{active=false;cancelAnimationFrame(frame)};
+ },[autoScroll,scrollSpeed]);
+ useEffect(()=>{
+  let live=true;
+  setLoading(true);setError("");initialJumpDone.current=false;
+  fetch(`./mushaf/${riwaya}/surah.json`).then(r=>{if(!r.ok)throw Error("index");return r.json()})
+   .then((d:MushafSurah[])=>{
+    if(!Array.isArray(d)||d.length!==114)throw Error("index");
+    if(live){
+     setIndex(d);
+     const savedState=JSON.parse(localStorage.getItem("noor-mushaf-last")||"null");
+     const initial=savedState?.riwaya===riwaya?savedState.page:(d.find(x=>x.number===surah.number)?.pageNumber||1);
+     const target=Math.min(604,Math.max(1,initial));
+     setPage(target);setPageInput(String(target));
+    }
+   }).catch(()=>{if(live)setError("تعذر تحميل فهرس المصحف. تحقق من اتصال الإنترنت.")})
+   .finally(()=>{if(live)setLoading(false)});
+  return()=>{live=false};
+ },[riwaya]);
+ useEffect(()=>{
+  if(loading||error||!index.length||initialJumpDone.current)return;
+  const frame=requestAnimationFrame(()=>{
+   const viewport=mushafViewportRef.current;
+   const tile=viewport?.querySelector<HTMLElement>(`[data-page="${page}"]`);
+   if(viewport&&tile)viewport.scrollTop=tile.offsetTop;
+   initialJumpDone.current=true;
+  });
+  return()=>cancelAnimationFrame(frame);
+ },[loading,error,index.length,riwaya]);
  useEffect(()=>{saveStored("noor-mushaf-pages",saved)},[saved]);
- useEffect(()=>{if(!playing||riwaya!=="hafs")return;const a=audioRef.current;if(!a)return;a.playbackRate=speed;a.play().catch(()=>setAudioError("تعذر تشغيل التلاوة؛ تحقق من الاتصال ثم اضغط تشغيل."))},[playing,audioGlobal,reciter,speed,riwaya]);
- function flipSound(){try{const C=window.AudioContext;if(!C)return;const ctx=new C();const osc=ctx.createOscillator();const gain=ctx.createGain();osc.type="sine";osc.frequency.setValueAtTime(520,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(180,ctx.currentTime+.07);gain.gain.setValueAtTime(.035,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.08);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.085);osc.onended=()=>ctx.close()}catch{}}function go(n:number){const p=Math.max(1,Math.min(totalPages,Math.floor(n)));if(p!==page)flipSound();setPage(p);setPageInput(String(p));setSelectedAyah(null);mushafViewportRef.current?.scrollTo({top:0,behavior:"smooth"})}
- function handlePageClick(e:MouseEvent<HTMLDivElement>){const target=e.target as Element;const path=target.closest("path.ayahPolygon");if(!path)return;const surahNo=Number(path.getAttribute("surah"));const ayahNo=Number(path.getAttribute("ayah"));const global=Number((path.getAttribute("id")||"verse-1").replace("verse-",""));if(surahNo&&ayahNo){setSelectedAyah({surah:surahNo,ayah:ayahNo,global});saveStored("noor-mushaf-last",{riwaya,page,surah:surahNo,ayah:ayahNo});if(riwaya==="hafs"){setAudioGlobal(global);setPlaying(false)}}}
- function toggleSave(){const key=`${riwaya}:${page}`;setSaved(v=>v.includes(key)?v.filter(x=>x!==key):[...v,key])}
+ useEffect(()=>{
+  if(!playing||riwaya!=="hafs")return;
+  const audio=audioRef.current;if(!audio)return;
+  audio.playbackRate=speed;
+  audio.play().catch(()=>setAudioError("تعذر تشغيل التلاوة؛ تحقق من الاتصال ثم اضغط تشغيل."));
+ },[playing,audioGlobal,reciter,speed,riwaya]);
+ function go(n:number){
+  const target=Math.max(1,Math.min(totalPages,Math.floor(n)));
+  setPage(target);setPageInput(String(target));setSelectedAyah(null);setAutoScroll(false);
+  requestAnimationFrame(()=>{
+   const viewport=mushafViewportRef.current;
+   const tile=viewport?.querySelector<HTMLElement>(`[data-page="${target}"]`);
+   if(viewport&&tile)viewport.scrollTo({top:tile.offsetTop,behavior:"smooth"});
+  });
+ }
+ function handlePageClick(e:MouseEvent<HTMLDivElement>,pageNo:number){
+  const target=e.target as Element;
+  const path=target.closest("path.ayahPolygon");
+  if(!path)return;
+  const surahNo=Number(path.getAttribute("surah"));
+  const ayahNo=Number(path.getAttribute("ayah"));
+  const global=Number((path.getAttribute("id")||"verse-1").replace("verse-",""));
+  if(surahNo&&ayahNo){
+   setPage(pageNo);setPageInput(String(pageNo));
+   setSelectedAyah({surah:surahNo,ayah:ayahNo,global});
+   saveStored("noor-mushaf-last",{riwaya,page:pageNo,surah:surahNo,ayah:ayahNo});
+   if(riwaya==="hafs"){setAudioGlobal(global);setPlaying(false)}
+  }
+ }
+ function toggleSave(){
+  const key=`${riwaya}:${page}`;
+  setSaved(v=>v.includes(key)?v.filter(x=>x!==key):[...v,key]);
+ }
  const currentSurah=[...index].reverse().find(x=>x.pageNumber<=page);
- return <section className="mushaf-reader">
-  <div className="mushaf-toolbar"><button onClick={onBack}>← الفهرس</button><div className="mushaf-heading"><strong>مصحف المدينة المنورة</strong><small>604 صفحة · 15 سطرًا · مجمع الملك فهد</small></div></div>
+ return <section className="mushaf-reader mushaf-continuous-reader">
+  <div className="mushaf-toolbar"><button onClick={onBack}>← الفهرس</button><div className="mushaf-heading"><strong>مصحف المدينة المنورة</strong><small>مصحف متصل · 604 صفحة · مجمع الملك فهد</small></div></div>
   <div className="mushaf-controls">
-   <label>الرواية<select value={riwaya} onChange={e=>{const v=e.target.value as "hafs"|"warsh";setRiwaya(v);setPage(1);setPageInput("1");setPlaying(false);audioRef.current?.pause()}}><option value="hafs">حفص عن عاصم</option><option value="warsh">ورش عن نافع</option></select></label>
-   <label>الصفحة<input type="number" min="1" max="604" value={pageInput} onChange={e=>setPageInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")go(Number(pageInput))}}/></label>
-   <button onClick={()=>go(Number(pageInput))}>اذهب</button>
-   <button className={saved.includes(`${riwaya}:${page}`)?"saved-page":""} onClick={toggleSave}>{saved.includes(`${riwaya}:${page}`)?"★ محفوظة":"☆ حفظ الصفحة"}</button>
+   <label>الرواية<select value={riwaya} onChange={e=>{setRiwaya(e.target.value as "hafs"|"warsh");setPage(1);setPageInput("1");setPlaying(false);setSelectedAyah(null);audioRef.current?.pause()}}><option value="hafs">حفص عن عاصم</option><option value="warsh">ورش عن نافع</option></select></label>
+   <label>رقم الصفحة<input type="number" min="1" max="604" value={pageInput} onChange={e=>setPageInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")go(Number(pageInput))}}/></label>
+   <button onClick={()=>go(Number(pageInput))}>انتقال</button>
+   <button className={saved.includes(`${riwaya}:${page}`)?"saved-page":""} onClick={toggleSave}>{saved.includes(`${riwaya}:${page}`)?"★ محفوظة":"☆ حفظ الموضع"}</button>
   </div>
-  <div className="mushaf-pagebar"><button disabled={page===1} onClick={()=>go(page-1)}>السابق</button><span>صفحة {page} من 604</span><button disabled={page===604} onClick={()=>go(page+1)}>التالي</button></div><div className="mushaf-view-tools"><span>حجم الصفحة</span><button onClick={()=>setZoom(v=>Math.max(65,v-10))} aria-label="تصغير المصحف">−</button><b>{zoom}%</b><button onClick={()=>setZoom(v=>Math.min(150,v+10))} aria-label="تكبير المصحف">+</button><button onClick={()=>setZoom(100)}>الحجم الأصلي</button><button className={autoScroll?"active":""} onClick={()=>setAutoScroll(v=>!v)}>{autoScroll?"إيقاف التمرير":"تمرير تلقائي"}</button><label>السرعة <select value={scrollSpeed} onChange={e=>setScrollSpeed(Number(e.target.value))}><option value="0.5">هادئ</option><option value="1">متوسط</option><option value="2">سريع</option></select></label></div>
-  <div className="mushaf-meta"><span>السورة: {currentSurah?.nameArabic||"—"}</span><span>الرواية: {riwaya==="hafs"?"حفص":"ورش"}</span><label>انتقال إلى سورة<select value={currentSurah?.number||1} onChange={e=>{const x=index.find(v=>v.number===Number(e.target.value));if(x)go(x.pageNumber)}}>{index.map(x=><option key={x.number} value={x.number}>{x.number}. {x.nameArabic}</option>)}</select></label></div>
-  {loading&&<div className="mushaf-loading">جارٍ تجهيز صفحة المصحف…</div>}
-  {error&&<div className="error"><p>{error}</p><button onClick={()=>go(page)}>إعادة المحاولة</button></div>}
-  {!loading&&!error&&svg&&<div className="mushaf-viewport" ref={mushafViewportRef}><div className="mushaf-page" onClick={handlePageClick} onTouchStart={e=>{touchStart.current=e.touches[0]?.clientX??null}} onTouchEnd={e=>{if(touchStart.current===null)return;const dx=e.changedTouches[0].clientX-touchStart.current;touchStart.current=null;if(Math.abs(dx)>65)go(page+(dx<0?1:-1))}} style={{width:`${zoom}%`,margin:"0 auto"}} dangerouslySetInnerHTML={{__html:svg}}/></div>}
-  {selectedAyah&&<div className="selected-ayah"><strong>تم تحديد الآية {selectedAyah.ayah} من سورة {index.find(x=>x.number===selectedAyah.surah)?.nameArabic||selectedAyah.surah}</strong><small>يمكنك تشغيل التلاوة لهذه الآية في رواية حفص.</small></div>}
-  <div className="mushaf-audio"><strong>التلاوة المتتابعة</strong>{riwaya==="hafs"?<><div className="mushaf-audio-controls"><label>القارئ<select value={reciter} onChange={e=>setReciter(e.target.value)}><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.husary">محمود خليل الحصري</option><option value="ar.minshawi">محمد صديق المنشاوي</option></select></label><label>السرعة<select value={speed} onChange={e=>setSpeed(Number(e.target.value))}><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button onClick={()=>{setAudioError("");setAudioGlobal(selectedAyah?.global||1);setPlaying(true)}}>▶ تشغيل</button><button onClick={()=>{setPlaying(false);audioRef.current?.pause()}}>إيقاف</button></div><audio ref={audioRef} hidden src={`https://cdn.islamic.network/quran/audio/64/${reciter}/${audioGlobal}.mp3`} onEnded={()=>{if(audioGlobal>=6236)setPlaying(false);else setAudioGlobal(v=>v+1)}} onError={()=>setAudioError("تعذر تحميل هذا المقطع الصوتي.")}/>{audioError&&<small className="error">{audioError}</small>}<small>{playing?"التلاوة تعمل بالتتابع.":"اختر آية من الصفحة أو ابدأ من أول المصحف."}</small></>:<small>سيتم ربط تلاوة ورش من مصدر مستقل مطابق للرواية قبل تفعيلها، ولن نشغّل صوت حفص مع نص ورش.</small>}</div>
-  <div className="mushaf-credit">الصفحات الرقمية: مصحف المدينة النبوية – مجمع الملك فهد لطباعة المصحف الشريف. بيانات ربط الآيات: Quran SVG / Quranpedia. لا يجوز تغيير نص المصحف.</div>
+  <div className="mushaf-view-tools"><span>حجم العرض</span><button onClick={()=>setZoom(v=>Math.max(70,v-10))}>−</button><b>{zoom}%</b><button onClick={()=>setZoom(v=>Math.min(130,v+10))}>+</button><button onClick={()=>setZoom(100)}>ملاءمة الشاشة</button><button className={autoScroll?"active":""} onClick={()=>setAutoScroll(v=>!v)}>{autoScroll?"إيقاف التمرير":"▶ تمرير تلقائي"}</button><label>السرعة<select value={scrollSpeed} onChange={e=>setScrollSpeed(Number(e.target.value))}><option value="0.5">بطيء</option><option value="1">متوسط</option><option value="2">سريع</option><option value="3">أسرع</option></select></label></div>
+  <div className="mushaf-status"><span>{currentSurah?.nameArabic||"المصحف الشريف"}</span><span>صفحة {page} / 604</span><span>{riwaya==="hafs"?"حفص":"ورش"}</span></div>
+  {loading&&<div className="mushaf-loading">جارٍ تجهيز المصحف…</div>}
+  {error&&<div className="error"><p>{error}</p><button onClick={()=>{setError("");setLoading(true);setIndex([])}}>إعادة المحاولة</button></div>}
+  {!loading&&!error&&<div className="mushaf-viewport mushaf-continuous-viewport" ref={mushafViewportRef}>
+   {Array.from({length:totalPages},(_,i)=>i+1).map(p=><MushafContinuousPage key={`${riwaya}-${p}`} page={p} riwaya={riwaya} zoom={zoom} rootRef={mushafViewportRef} onVisible={p=>{setPage(p);setPageInput(String(p));saveStored("noor-mushaf-last",{riwaya,page:p})}} onAyah={handlePageClick}/>)}
+  </div>}
+  {selectedAyah&&<div className="selected-ayah"><strong>الآية {selectedAyah.ayah} · سورة {index.find(x=>x.number===selectedAyah.surah)?.nameArabic||selectedAyah.surah}</strong><small>تم تحديد موضع القراءة؛ يمكنك تشغيل التلاوة من هذه الآية.</small></div>}
+  <div className="mushaf-audio"><strong>التلاوة المتتابعة</strong>{riwaya==="hafs"?<><div className="mushaf-audio-controls"><label>القارئ<select value={reciter} onChange={e=>setReciter(e.target.value)}><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.husary">محمود خليل الحصري</option><option value="ar.minshawi">محمد صديق المنشاوي</option></select></label><label>السرعة<select value={speed} onChange={e=>setSpeed(Number(e.target.value))}><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button onClick={()=>{setAudioError("");setAudioGlobal(selectedAyah?.global||1);setPlaying(true)}}>▶ استمع</button><button onClick={()=>{setPlaying(false);audioRef.current?.pause()}}>إيقاف</button></div><audio ref={audioRef} hidden src={`https://cdn.islamic.network/quran/audio/64/${reciter}/${audioGlobal}.mp3`} onEnded={()=>{if(audioGlobal>=6236)setPlaying(false);else setAudioGlobal(v=>v+1)}} onError={()=>setAudioError("تعذر تحميل هذا المقطع الصوتي.")}/>{audioError&&<small className="error">{audioError}</small>}<small>{playing?"التلاوة تعمل بالتتابع.":"اختر آية من المصحف أو ابدأ من أول القرآن."}</small></>:<small>تلاوة ورش ستظل معطلة حتى يتوفر مصدر صوت موثوق مطابق للرواية.</small>}</div>
  </section>
 }
 
