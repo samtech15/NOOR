@@ -30,13 +30,14 @@ function MushafContinuousPage({page,riwaya,zoom,rootRef,onVisible,onAyah}:{page:
   };
   const root=rootRef.current;
   if(typeof IntersectionObserver==="undefined"){load();return()=>{live=false}}
-  const observer=new IntersectionObserver(entries=>{
-   for(const entry of entries){
-    if(entry.isIntersecting){load();if(entry.intersectionRatio>=0.35)onVisible(page)}
-   }
-  },{root,rootMargin:"1200px 0px",threshold:[0,0.35,0.65]});
-  observer.observe(host);
-  return()=>{live=false;observer.disconnect()};
+  const loader=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting))load();
+  },{root,rootMargin:"900px 0px",threshold:0});
+  const tracker=new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting&&entry.intersectionRatio>=0.45)onVisible(page);
+  },{root,rootMargin:"0px",threshold:[0.45,0.65]});
+  loader.observe(host);tracker.observe(host);
+  return()=>{live=false;loader.disconnect();tracker.disconnect()};
  },[page,riwaya,retry]);
  return <div ref={hostRef} className="mushaf-continuous-page" data-page={page} style={{width:`${zoom}%`,aspectRatio:"0.707",margin:"0 auto"}} onClick={e=>onAyah(e,page)}>
   {markup?<div className="mushaf-page-art" dangerouslySetInnerHTML={{__html:markup}}/>:failed?<button className="mushaf-page-retry" onClick={()=>{setFailed(false);setRetry(v=>v+1)}}>تعذر تحميل الصفحة {page} — أعد المحاولة</button>:<div className="mushaf-page-placeholder">تحميل الصفحة {page}…</div>}
@@ -49,6 +50,7 @@ function QuranReader({surah,onBack}:{surah:Surah,onBack:()=>void}){
  const [index,setIndex]=useState<MushafSurah[]>([]);
  const [loading,setLoading]=useState(true);
  const [error,setError]=useState("");
+ const [indexRetry,setIndexRetry]=useState(0);
  const [selectedAyah,setSelectedAyah]=useState<SelectedAyah|null>(null);
  const [pageInput,setPageInput]=useState("1");
  const [saved,setSaved]=useState<string[]>(()=>readStoredArray<string>("noor-mushaf-pages"));
@@ -97,7 +99,7 @@ function QuranReader({surah,onBack}:{surah:Surah,onBack:()=>void}){
    }).catch(()=>{if(live)setError("تعذر تحميل فهرس المصحف. تحقق من اتصال الإنترنت.")})
    .finally(()=>{if(live)setLoading(false)});
   return()=>{live=false};
- },[riwaya]);
+ },[riwaya,indexRetry]);
  useEffect(()=>{
   if(loading||error||!index.length||initialJumpDone.current)return;
   const frame=requestAnimationFrame(()=>{
@@ -154,7 +156,7 @@ function QuranReader({surah,onBack}:{surah:Surah,onBack:()=>void}){
   <div className="mushaf-view-tools"><span>حجم العرض</span><button onClick={()=>setZoom(v=>Math.max(70,v-10))}>−</button><b>{zoom}%</b><button onClick={()=>setZoom(v=>Math.min(130,v+10))}>+</button><button onClick={()=>setZoom(100)}>ملاءمة الشاشة</button><button className={autoScroll?"active":""} onClick={()=>setAutoScroll(v=>!v)}>{autoScroll?"إيقاف التمرير":"▶ تمرير تلقائي"}</button><label>السرعة<select value={scrollSpeed} onChange={e=>setScrollSpeed(Number(e.target.value))}><option value="0.5">بطيء</option><option value="1">متوسط</option><option value="2">سريع</option><option value="3">أسرع</option></select></label></div>
   <div className="mushaf-status"><span>{currentSurah?.nameArabic||"المصحف الشريف"}</span><span>صفحة {page} / 604</span><span>{riwaya==="hafs"?"حفص":"ورش"}</span></div>
   {loading&&<div className="mushaf-loading">جارٍ تجهيز المصحف…</div>}
-  {error&&<div className="error"><p>{error}</p><button onClick={()=>{setError("");setLoading(true);setIndex([])}}>إعادة المحاولة</button></div>}
+  {error&&<div className="error"><p>{error}</p><button onClick={()=>{setError("");setLoading(true);setIndexRetry(v=>v+1)}}>إعادة المحاولة</button></div>}
   {!loading&&!error&&<div className="mushaf-viewport mushaf-continuous-viewport" ref={mushafViewportRef}>
    {Array.from({length:totalPages},(_,i)=>i+1).map(p=><MushafContinuousPage key={`${riwaya}-${p}`} page={p} riwaya={riwaya} zoom={zoom} rootRef={mushafViewportRef} onVisible={p=>{setPage(p);setPageInput(String(p));saveStored("noor-mushaf-last",{riwaya,page:p})}} onAyah={handlePageClick}/>)}
   </div>}
