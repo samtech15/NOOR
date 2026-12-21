@@ -127,3 +127,21 @@ main{max-width:1180px;padding-top:28px}
 .dark .item-explanation{background:#15372c;border-color:#315344}
 .dark .item-explanation p,.dark .item-explanation li{color:#d4dfd2}
 @media(max-width:760px){main{padding:20px 14px 30px}.bottom-nav{gap:1px}.bottom-nav button{font-size:9px}.prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.daily-card,.prayer-card{padding:16px}.daily-top{align-items:flex-start;flex-direction:column;gap:3px}}
+
+/* Mushaf controls and guided tasbih */
+.mushaf-view-tools{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0;padding:10px;border:1px solid #ded5bd;border-radius:10px;background:#f8f4e8;color:#284838;font-size:12px}
+.mushaf-view-tools button,.mushaf-view-tools select{border:1px solid #d5c9aa;border-radius:7px;background:#fffdf7;color:inherit;padding:7px 10px;font:12px 'IBM Plex Sans Arabic'}
+.mushaf-view-tools button.active{background:#15533f;color:#fff}
+.mushaf-page{transition:width .2s ease;transform-origin:top center}
+.tasbih-panel{max-width:620px}
+.tasbih-choice{display:inline-flex;align-items:center;gap:8px;margin:6px;padding:8px 10px;border:1px solid #ded5bd;border-radius:9px;font-size:12px}
+.tasbih-choice select{max-width:180px;border:1px solid #d5c9aa;border-radius:7px;padding:7px;background:#fffdf7;color:#173b31;font:12px 'IBM Plex Sans Arabic'}
+.tasbih-phrase{font:30px/1.8 Amiri;color:#15533f;margin:22px 0 4px}
+.tasbih-progress{height:9px;background:#e5dfd0;border-radius:20px;overflow:hidden;margin:12px 5% 22px}
+.tasbih-progress span{display:block;height:100%;background:#b99a60;border-radius:20px;transition:width .2s}
+.tasbih-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:15px}
+.tasbih-complete{padding:12px;border-radius:10px;background:#e8f0df;color:#18563d;font-weight:700}
+.dark .mushaf-view-tools,.dark .tasbih-choice{background:#173d31;color:#eee9dc;border-color:#355746}
+.dark .mushaf-view-tools button,.dark .mushaf-view-tools select,.dark .tasbih-choice select{background:#0d3027;color:#eee9dc;border-color:#355746}
+.dark .tasbih-phrase{color:#d7bd82}
+@media(max-width:600px){.mushaf-view-tools{gap:5px}.mushaf-view-tools button{padding:6px 8px}.tasbih-phrase{font-size:25px}}
