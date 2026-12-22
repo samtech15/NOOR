@@ -523,3 +523,14 @@ body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
  .app .bottom-nav{position:fixed!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:9999!important;bottom:0!important;left:0!important;right:0!important}
 }
 @media(prefers-reduced-motion:reduce){.app *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Critical Android WebView scrolling repair: keep the document as the scroll container. */
+html{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;touch-action:pan-y pinch-zoom}
+body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+#root{height:auto!important;min-height:100%!important;overflow:visible!important}
+.app{height:auto!important;min-height:100dvh!important;min-height:100svh!important;overflow:visible!important;overscroll-behavior-y:auto!important}
+.app .layout{height:auto!important;min-height:0!important;overflow:visible!important}
+.app main{height:auto!important;max-height:none!important;overflow:visible!important;overscroll-behavior:contain;touch-action:pan-y; padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+.app footer{margin-bottom:calc(18px + env(safe-area-inset-bottom))}
+.app .bottom-nav{position:fixed!important;bottom:0!important;z-index:9999!important;touch-action:manipulation}
