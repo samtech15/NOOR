@@ -426,3 +426,62 @@ main{max-width:1180px;padding-top:28px}
 
 /* NOOR premium visual system and dedicated prayer dashboard */
 .app{background:radial-gradient(ellipse at 50% -12%,#e8efdf 0,transparent 48%),linear-gradient(180deg,#faf8f0,#f1f3e9);min-height:100vh}header{background:rgba(251,249,241,.92);backdrop-filter:blur(18px);border-bottom:1px solid #d9d1bd;box-shadow:0 6px 25px #173e2b0a}.hero{position:relative;overflow:hidden;border:1px solid #bba36e;border-radius:24px;padding:clamp(26px,5vw,54px);background:radial-gradient(circle at 85% 10%,#2d7658 0,transparent 34%),linear-gradient(130deg,#082f27,#15543e 62%,#0b392d);color:#f7f0db;box-shadow:0 18px 44px #0b35241c}.hero:after{content:"۞";position:absolute;left:5%;bottom:-55px;font:190px Amiri;color:#e2c78314;pointer-events:none}.hero h1{color:#f5dfaa;text-shadow:0 3px 20px #0003}.hero p{color:#e1e7d9;max-width:620px;line-height:2}.hero>span{color:#e3c77f}.daily-card,.prayer-card,.result,.cards>button{box-shadow:0 12px 34px #153d2a12;border-radius:18px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}.cards>button{min-height:145px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;padding:20px;border:1px solid #d8d0bb;background:linear-gradient(145deg,#fffdf7,#f0eee3);color:#154b38;font:700 16px 'IBM Plex Sans Arabic';text-align:right;transition:transform .2s,box-shadow .2s}.cards>button:hover{transform:translateY(-3px);box-shadow:0 16px 30px #153d2a1c}.cards>button svg{color:#b29352;width:26px;height:26px}.cards>button small{font-size:11px;color:#758272;font-weight:400}.prayer-dashboard{max-width:900px;margin:0 auto;padding:clamp(18px,4vw,34px);background:linear-gradient(145deg,#fffef9,#f1f3e9);border:1px solid #d7d0bd}.section-kicker{color:#a2844c;font-size:12px}.prayer-dashboard h1{font:700 30px Amiri;color:#124a36;margin:8px 0}.prayer-dashboard-head{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:20px;margin:20px 0;border-radius:16px;background:linear-gradient(120deg,#0a382c,#1b6248);color:#f5e8c5}.prayer-dashboard-head>div{display:grid;gap:5px}.prayer-dashboard-head small{font-size:11px;color:#d3d9c9}.prayer-dashboard-head strong{font-size:clamp(20px,4vw,30px)}.prayer-countdown{text-align:left;font-variant-numeric:tabular-nums}.prayer-dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.prayer-dashboard-grid>div{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:16px 13px;border:1px solid #ded8c7;border-radius:12px;background:#fffdf6}.prayer-dashboard-grid span{color:#718070;font-size:13px}.prayer-dashboard-grid b{color:#164c38;font-size:16px;direction:ltr}.prayer-dashboard-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.prayer-dashboard-actions button,.prayer-note button{border:1px solid #cfc4a8;background:#fffdf6;color:#174c38;border-radius:9px;padding:10px 14px;font:600 12px 'IBM Plex Sans Arabic'}.prayer-note{margin-top:22px;padding:17px;border:1px solid #e1d8c2;border-radius:13px;background:#f7f3e7}.prayer-note p{font-size:12px;line-height:1.9;color:#657366}.dark .app{background:linear-gradient(180deg,#0c2c23,#081f1a)}.dark header{background:#09281f;border-color:#315344}.dark .hero{border-color:#977e4c}.dark .cards>button,.dark .prayer-dashboard{background:linear-gradient(145deg,#153b2e,#0c2b22);border-color:#315344;color:#e8dfc8}.dark .cards>button small,.dark .prayer-dashboard-grid span{color:#afbdad}.dark .prayer-dashboard h1{color:#e4d1a0}.dark .prayer-dashboard-grid>div,.dark .prayer-note{background:#17392d;border-color:#315344}.dark .prayer-dashboard-grid b{color:#f0dfb1}.dark .prayer-note p{color:#c3cdbf}.qibla-compass-pro{width:min(78vw,310px);aspect-ratio:1;border-radius:50%;margin:24px auto;position:relative;display:grid;place-items:center;background:radial-gradient(circle,#fffdf5 0 48%,#e8e1cc 49% 51%,#173e31 52% 54%,#f7f2e5 55%);border:8px double #b89b5c;box-shadow:0 12px 35px #123b2a2b,inset 0 0 0 5px #fff9}.qibla-dial{position:absolute;inset:0;border-radius:50%;transition:transform .12s linear}.qibla-dial:before{content:"";position:absolute;inset:13%;border:1px solid #c5b78f;border-radius:50%}.qibla-dial>span:not(.qibla-center-dot){position:absolute;font-weight:800;color:#174b37}.qibla-north{top:7%;left:50%;transform:translateX(-50%);font-size:20px;color:#a33b32!important}.qibla-south{bottom:7%;left:50%;transform:translateX(-50%)}.qibla-east{right:8%;top:50%;transform:translateY(-50%)}.qibla-west{left:8%;top:50%;transform:translateY(-50%)}.qibla-qibla-marker{position:absolute;left:50%;top:13%;transform-origin:50% 160px;font-size:22px;display:block}.qibla-center-dot{position:absolute;left:50%;top:50%;width:12px;height:12px;border:3px solid #fff;border-radius:50%;background:#bd9a52;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #174b37}.qibla-fixed-pointer{position:absolute;top:2px;color:#bd9a52;font-size:24px;text-shadow:0 2px 4px #3335}.dark .qibla-compass-pro{background:radial-gradient(circle,#e9e4d5 0 48%,#d1c6a8 49% 51%,#173e31 52% 54%,#f7f2e5 55%)}@media(max-width:600px){.prayer-dashboard-grid{grid-template-columns:1fr 1fr}.prayer-dashboard-grid>div{padding:12px 9px}.prayer-dashboard-head{padding:15px}.qibla-compass-pro{width:min(76vw,285px)}.qibla-qibla-marker{transform-origin:50% 145px}}
+
+
+/* NOOR mobile-first repair: persistent, reachable navigation and legible contrast */
+:root{color-scheme:light}
+html,body,#root{min-height:100%;margin:0}
+body{background:#f4f3eb}
+.app{min-height:100dvh;padding-bottom:env(safe-area-inset-bottom);color:#173b2c}
+.app main{min-width:0;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.app main p,.app main small,.app main label,.app main .muted{color:#405b4a}
+.app .hero p{color:#f0f3e9}
+.app .daily-card h2,.app .daily-card p,.app .daily-card small{color:#1d3d2e}
+.app .prayer-card{color:#193d2d}
+.app .prayer-card p,.app .prayer-card small{color:#4b604f}
+.app .bottom-nav{position:fixed!important;z-index:2500!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:stretch!important;gap:2px!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scrollbar-width:none;padding:7px 5px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(9,43,32,.98)!important;border-top:1px solid #c8aa61!important;box-shadow:0 -8px 28px #071d1660!important;backdrop-filter:blur(16px)}
+.app .bottom-nav::-webkit-scrollbar{display:none}
+.app .bottom-nav>button{flex:1 0 68px!important;min-width:60px!important;min-height:55px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:6px 4px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#e5eadf!important;font:600 10px/1.25 'IBM Plex Sans Arabic',sans-serif!important;white-space:nowrap!important;opacity:1!important}
+.app .bottom-nav>button svg{display:block!important;flex:0 0 auto!important;width:21px!important;height:21px!important;color:#e1c47a!important;opacity:1!important;visibility:visible!important}
+.app .bottom-nav>button span{display:block!important;color:#f1eee2!important;opacity:1!important;visibility:visible!important}
+.app .bottom-nav>button.active{background:#1b5b42!important;border-color:#c5a45e!important;color:#fff!important}
+.app .bottom-nav>button.active svg{color:#ffe09a!important}
+.app .bottom-nav>button.active span{color:#fff!important}
+.app header{position:sticky;top:0;z-index:1000;min-height:64px}
+.app .layout{min-height:calc(100dvh - 64px)}
+.app .theme{display:grid;place-items:center;min-width:44px;min-height:44px}
+.app.dark{background:#071f18!important;color:#f3f0e5!important}
+.app.dark main,.app.dark main>section,.app.dark main>div{color:#f3f0e5}
+.app.dark main p,.app.dark main small,.app.dark main label,.app.dark main .muted{color:#d0d9ce!important}
+.app.dark .daily-card,.app.dark .prayer-card,.app.dark .result,.app.dark .stats>div,.app.dark blockquote{background:#103629!important;border-color:#345a46!important;color:#f3f0e5!important}
+.app.dark .daily-card h2,.app.dark .daily-card p,.app.dark .daily-card small,.app.dark .prayer-card p,.app.dark .prayer-card small,.app.dark .stats strong,.app.dark blockquote{color:#f0ead8!important}
+.app.dark .cards>button{background:linear-gradient(145deg,#153e30,#0d2c22)!important;color:#f5edda!important;border-color:#42614c!important}
+.app.dark .cards>button small{color:#d1d9ca!important}
+.app.dark .prayer-dashboard-grid>div,.app.dark .manual-coordinates label{background:#153b2d!important;border-color:#42614c!important}
+.app.dark .prayer-dashboard-grid span,.app.dark .prayer-dashboard-grid b{color:#f1ead6!important}
+.app.dark input,.app.dark select,.app.dark textarea{background:#0b2b20!important;color:#fff!important;border-color:#66816b!important}
+.app.dark .prayer-location-tools{background:#103629!important;border-color:#42614c!important;color:#f5edda!important}
+.app.dark .prayer-location-tools p{color:#d6dfd2!important}
+.app.dark .prayer-location-tools button{background:#d9bd71!important;color:#173b2b!important}
+.app.dark footer{color:#d3dccf!important}
+.app .prayer-location-tools{margin:18px 0;padding:16px;border:1px solid #d8cba9;border-radius:14px;background:#f7f4e9;color:#173e2d}
+.app .prayer-location-tools>strong{display:block;color:inherit;margin-bottom:10px}
+.app .prayer-location-tools>p{margin:10px 0;color:#4e6554}
+.app .prayer-location-tools button{border:1px solid #b89a5b;border-radius:10px;padding:10px 13px;background:#164b36;color:#fff;font:600 12px 'IBM Plex Sans Arabic'}
+.app .manual-coordinates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.app .manual-coordinates label{display:grid;gap:6px;color:#274a36;font-size:12px}
+.app .manual-coordinates input{width:100%;min-width:0;box-sizing:border-box;padding:10px;border:1px solid #c9c3ae;border-radius:9px;background:#fff;color:#173b2c;font:14px system-ui;direction:ltr;text-align:left}
+.app .manual-coordinates button{grid-column:1/-1}
+@media(max-width:760px){
+ .app .layout{display:block!important}
+ .app aside{display:none!important}
+ .app main{width:100%!important;max-width:none!important;margin:0!important;padding:14px 12px calc(100px + env(safe-area-inset-bottom))!important;box-sizing:border-box}
+ .app header{padding:5px 12px!important}
+ .app .hero{padding:24px 18px!important;border-radius:17px}
+ .app .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .app .cards>button{min-width:0!important;min-height:126px!important;padding:13px!important;font-size:13px!important}
+ .app .prayer-dashboard{padding:16px 12px!important}
+ .app .prayer-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .app .bottom-nav>button{flex:0 0 68px!important}
+}
+@media(max-width:380px){.app .manual-coordinates{grid-template-columns:1fr}.app .manual-coordinates button{grid-column:auto}.app .cards{grid-template-columns:1fr 1fr!important}}
