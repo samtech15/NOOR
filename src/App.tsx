@@ -16,7 +16,7 @@ function MushafContinuousPage({page,riwaya,zoom,rootRef,onVisible,onAyah}:{page:
  const [failed,setFailed]=useState(false);
  const [retry,setRetry]=useState(0);
  useEffect(()=>{
-  if(page>2||!markup)return;
+  if(!markup)return;
   const svg=hostRef.current?.querySelector("svg");
   if(!svg)return;
   try{
