@@ -485,3 +485,41 @@ body{background:#f4f3eb}
  .app .bottom-nav>button{flex:0 0 68px!important}
 }
 @media(max-width:380px){.app .manual-coordinates{grid-template-columns:1fr}.app .manual-coordinates button{grid-column:auto}.app .cards{grid-template-columns:1fr 1fr!important}}
+
+
+/* NOOR 2.0: native-feeling home, persistent navigation and readable daylight palette */
+:root{color-scheme:light}
+html,body,#root{width:100%;min-height:100%;overflow-x:hidden}
+body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+.app{min-height:100dvh;min-height:100svh;background:#f6f7f0;color:#183b2b}
+.app header{padding-top:max(7px,env(safe-area-inset-top));}
+.app main{padding-top:clamp(14px,3vw,26px)}
+.app .hero{isolation:isolate;min-height:220px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:clamp(24px,5vw,42px);border-radius:24px;background:radial-gradient(circle at 82% 14%,#d8bd7440,transparent 30%),linear-gradient(135deg,#0b3027 0%,#15533d 58%,#0c3b2d 100%);box-shadow:0 18px 42px #123c2a24}
+.app .hero>span{display:inline-flex;align-items:center;gap:7px;color:#f1d99b!important;font-weight:700;font-size:clamp(12px,2.8vw,15px);letter-spacing:.1px}
+.app .hero .home-title{margin:2px 0;color:#fff5d9!important;font:700 clamp(30px,7vw,44px)/1.55 Amiri,serif;text-shadow:0 2px 15px #0004}
+.app .hero p{max-width:580px;margin:0;color:#f1f4e9!important;font-size:clamp(14px,3vw,16px);line-height:2}
+.app .hero button{margin-top:8px;min-height:46px;padding:10px 22px;border-radius:13px}
+.app .daily-card,.app .prayer-card,.app .stats>div{background:#fffefa;border:1px solid #e4e5d9;color:#183b2b;box-shadow:0 8px 24px #163b2a10}
+.app .daily-card h2,.app .daily-card p,.app .daily-card small,.app .prayer-card b,.app .prayer-card p,.app .prayer-card small,.app .stats>div{color:#183b2b!important}
+.app .daily-card p,.app .prayer-card p{line-height:1.9}
+.app .daily-top,.app .prayer-heading{color:#236b4b}
+.app .cards>button{align-items:center;text-align:center;justify-content:center;min-height:138px;border-radius:18px;background:linear-gradient(150deg,#fffefa,#f0f4e9);border:1px solid #dfe5d8;color:#164a35;box-shadow:0 7px 20px #153d2a10}
+.app .cards>button svg{width:30px;height:30px;color:#a98743}
+.app .bottom-nav{transform:translateZ(0);min-height:66px;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
+.app .bottom-nav>button{min-height:58px!important}
+.app .bottom-nav>button:focus-visible,.app button:focus-visible{outline:2px solid #d9bd71;outline-offset:2px}
+.app.dark{background:#081f19!important;color:#f4f0e3!important}
+.app.dark .hero{background:radial-gradient(circle at 82% 14%,#d8bd7424,transparent 30%),linear-gradient(135deg,#09251d,#103d2d 58%,#092a20)}
+.app.dark .daily-card,.app.dark .prayer-card,.app.dark .stats>div{background:#103629!important;border-color:#315744!important;color:#f2eedf!important}
+.app.dark .daily-card h2,.app.dark .daily-card p,.app.dark .daily-card small,.app.dark .prayer-card b,.app.dark .prayer-card p,.app.dark .prayer-card small,.app.dark .stats>div{color:#f2eedf!important}
+.app.dark .cards>button{background:linear-gradient(150deg,#153d2f,#0d2d23)!important;border-color:#355a45!important;color:#f4efdf!important}
+.app.dark .cards>button svg{color:#e0c276!important}
+.app.dark .daily-top,.app.dark .prayer-heading{color:#e5ca85!important}
+@media(max-width:760px){
+ .app{padding-bottom:0!important}
+ .app main{padding:14px 12px calc(112px + env(safe-area-inset-bottom))!important}
+ .app .hero{min-height:205px;padding:24px 19px!important;border-radius:20px}
+ .app .cards>button{min-height:124px!important}
+ .app .bottom-nav{position:fixed!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:9999!important;bottom:0!important;left:0!important;right:0!important}
+}
+@media(prefers-reduced-motion:reduce){.app *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
