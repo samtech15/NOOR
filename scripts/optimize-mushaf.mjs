@@ -7,13 +7,13 @@ let before = 0;
 let after = 0;
 let count = 0;
 for (const root of roots) {
-  if (!fs.existsSync(root)) throw new Error(\`Missing Mushaf directory: \${root}\`);
+  if (!fs.existsSync(root)) throw new Error("Missing Mushaf directory: " + root);
   for (const name of fs.readdirSync(root)) {
     if (!name.endsWith(".svg")) continue;
     const file = path.join(root, name);
     const source = fs.readFileSync(file, "utf8");
     if (!source.includes('class="ayahPolygon"') || !/\sayah="/.test(source) || !/\ssurah="/.test(source)) {
-      throw new Error(\`Missing Quran verse hit targets before optimization: \${file}\`);
+      throw new Error("Missing Quran verse hit targets before optimization: " + file);
     }
     const result = optimize(source, {
       multipass: true,
@@ -28,7 +28,7 @@ for (const root of roots) {
       }]
     });
     if (!result.data.includes("ayahPolygon") || !/\sayah="/.test(result.data) || !/\ssurah="/.test(result.data)) {
-      throw new Error(\`SVG optimization removed Quran verse hit targets: \${file}\`);
+      throw new Error("SVG optimization removed Quran verse hit targets: " + file);
     }
     fs.writeFileSync(file, result.data);
     before += Buffer.byteLength(source);
@@ -36,5 +36,5 @@ for (const root of roots) {
     count++;
   }
 }
-if (count !== 1208) throw new Error(\`Expected 1208 Mushaf SVG pages, optimized \${count}\`);
-console.log(\`Optimized \${count} Mushaf pages: \${(before/1024/1024).toFixed(1)} MiB -> \${(after/1024/1024).toFixed(1)} MiB\`);
+if (count !== 1208) throw new Error("Expected 1208 Mushaf SVG pages, optimized " + count);
+console.log("Optimized " + count + " Mushaf pages: " + (before/1024/1024).toFixed(1) + " MiB -> " + (after/1024/1024).toFixed(1) + " MiB");
