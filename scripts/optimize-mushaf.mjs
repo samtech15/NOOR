@@ -9,7 +9,7 @@ let count = 0;
 for (const root of roots) {
   if (!fs.existsSync(root)) throw new Error("Missing Mushaf directory: " + root);
   for (const name of fs.readdirSync(root)) {
-    if (!name.endsWith(".svg")) continue;
+    if (!/^\\d{3}\\.svg$/.test(name)) continue;
     const file = path.join(root, name);
     const source = fs.readFileSync(file, "utf8");
     if (!source.includes('class="ayahPolygon"') || !/\sayah="/.test(source) || !/\ssurah="/.test(source)) {
