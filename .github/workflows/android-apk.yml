@@ -31,6 +31,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Bundle official Madinah Mushaf pages (Hafs + Warsh)
         run: bash scripts/fetch-mushaf-assets.sh
+      - name: Optimize offline Mushaf SVG pages without removing ayah hit targets
+        run: node scripts/optimize-mushaf.mjs
       - name: Build web app
         run: npm run build
       - name: Generate Android project
