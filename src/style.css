@@ -640,3 +640,28 @@ body{height:auto!important;min-height:100%!important;overflow-x:hidden!important
 .surah-start-button{min-width:210px;min-height:54px;margin-top:18px;font-size:18px;font-weight:800}
 .surah-back-button{border:0;background:transparent;color:#f0e4c2;padding:10px 16px;font:600 13px 'IBM Plex Sans Arabic'}
 .app.dark .surah-intro{background:linear-gradient(155deg,#061e17,#103e2d 58%,#071f18)}
+
+/* Offline-first: use installed system Arabic fonts; no remote font requests. */
+body{font-family:"Noto Naskh Arabic","Noto Sans Arabic","Tahoma",sans-serif}
+.hero h1,h1,h2,.wheel-center,.ayah-text{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif}
+.dua-floating-bubble{position:fixed;z-index:10020;right:18px;bottom:calc(86px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;border:2px solid #e4c77f;background:radial-gradient(circle at 35% 25%,#26785d,#0a382b 72%);color:#f7df9f;box-shadow:0 8px 24px #061f1790,0 0 0 5px #c7a96d33;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:700 12px "Noto Naskh Arabic",serif}
+.dua-floating-bubble span{font-size:11px}
+.dua-popup-backdrop{position:fixed;z-index:10030;inset:0;background:#061d18a8;display:grid;place-items:center;padding:22px}
+.dua-popup-card{position:relative;width:min(420px,100%);border:2px solid #d3b36e;border-radius:26px;background:radial-gradient(circle at top,#fffdf5,#edf2e8);padding:34px 24px 24px;text-align:center;box-shadow:0 20px 65px #0005;color:#173b31}
+.dua-popup-card>span{font-size:12px;letter-spacing:1px;color:#9b7b3d;font-weight:700}
+.dua-popup-card p{font:27px/2 "Noto Naskh Arabic","Amiri","Traditional Arabic",serif;margin:22px 0;color:#123f30}
+.dua-popup-card small{color:#8b927f}
+.dua-popup-close{position:absolute;top:9px;left:12px;border:0;background:transparent;color:#5c6b5d;font-size:30px}
+.dua-popup-card>div{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.dua-popup-card>div button{border:1px solid #c5a76d;border-radius:12px;background:#15533f;color:white;padding:10px 18px;font:600 13px "Noto Sans Arabic",sans-serif}
+.dua-popup-card>div button+button{background:transparent;color:#15533f}
+.dua-reminder-settings{border:1px solid #d8dfd3;border-radius:16px;padding:18px;margin:18px 0;background:#f3f6ef;text-align:right}
+.dua-reminder-settings h2{margin:0 0 8px;color:#18533f;font-size:23px}
+.dua-reminder-settings p,.dua-reminder-settings small{font-size:12px;line-height:1.9;color:#738173}
+.dua-reminder-settings .settings-field{display:flex;flex-direction:column;gap:7px;margin:14px 0}
+.dua-reminder-settings select{width:100%;border:1px solid #cbd7c8;border-radius:10px;padding:11px;background:white;color:#173b31;font:14px "Noto Sans Arabic",sans-serif}
+.dua-reminder-settings .alert-toggle{display:flex;align-items:center;gap:9px;margin:14px 0}
+.dark .dua-reminder-settings{background:#0d3027;border-color:#315746}
+.dark .dua-reminder-settings h2{color:#d6bd81}
+.dark .dua-reminder-settings p,.dark .dua-reminder-settings small{color:#b6c4b5}
+@media(max-width:600px){.dua-floating-bubble{right:12px;bottom:calc(78px + env(safe-area-inset-bottom));width:58px;height:58px}.dua-popup-card{padding:34px 18px 22px}.dua-popup-card p{font-size:24px}}
